@@ -32,6 +32,7 @@ $environmentNames = [
     'EFAKTURA_SIMULATION_SEND_PROVIDER_ID',
     'EFAKTURA_SIMULATION_SEND_RESPONSE_STATUS',
     'EFAKTURA_SIMULATION_BARRIER_DIRECTORY',
+    'EFAKTURA_SIMULATION_SKIP_VALIDATION',
     'EFAKTURA_SUBMISSION_REVISION',
 ];
 $originalEnvironment = [];
@@ -165,6 +166,22 @@ try {
         . $adapterReplacement
         . substr($example, $adapterEnd + strlen($adapterEndMarker));
 
+    // Local validation (XSD and Schematron on Java) takes about 4 s per run and is not what the retry scenarios test.
+    // Only scenarios marked 'full_validation' run it; the others receive a passed result so the example continues.
+    $validationCall = '$result = $localValidator->validateDocument($document);';
+    $validationSkip = <<<'PHP'
+$result = getenv('EFAKTURA_SIMULATION_SKIP_VALIDATION') === '1'
+    ? \DreaM1\EfakturaConnector\Core\Ubl\Validation\LocalUblValidationResult::fromStepResults([
+        'simulation' => new \DreaM1\EfakturaConnector\Core\Ubl\Validation\UblValidationStepResult(),
+    ])
+    : $localValidator->validateDocument($document);
+PHP;
+    $example = str_replace($validationCall, $validationSkip, $example, $validationReplacementCount);
+
+    if ($validationReplacementCount !== 1) {
+        throw new RuntimeException('Could not find the local validation call in the invoice example.');
+    }
+
     // The barrier pauses each concurrent retry after its database commit until both workers reach the same point.
     $barrierInjection = <<<'PHP'
 $simulationBarrierDirectory = getenv('EFAKTURA_SIMULATION_BARRIER_DIRECTORY');
@@ -207,6 +224,7 @@ PHP;
     // Each scenario starts from an ambiguous timed-out send, then varies tracking, persistence or retry conditions.
     $scenarios = [
         'tracking-404-retry' => [
+            'full_validation'          => true,
             'seed_provider_id'         => true,
             'tracking_status_sequence' => [404, 200],
             'expected_order'           => ['send', 'tracking 404', 'send', 'tracking 200'],
@@ -517,6 +535,7 @@ PHP;
             . '=' . ($scenario['send_provider_id'] ?? 'SIMULATED-PROVIDER-ID'));
         putenv('EFAKTURA_SIMULATION_SEND_RESPONSE_STATUS=' . ($scenario['send_response_status'] ?? 'ACCEPTED'));
         putenv('EFAKTURA_SIMULATION_BARRIER_DIRECTORY=');
+        putenv('EFAKTURA_SIMULATION_SKIP_VALIDATION=' . (empty($scenario['full_validation']) ? '1' : '0'));
         putenv('EFAKTURA_SUBMISSION_REVISION=1');
 
         // The initial send must pass local validation and then fail only after the adapter records the timeout.
