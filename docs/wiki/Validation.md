@@ -395,6 +395,51 @@ $result = app(LocalUblValidationInterface::class)->validateDocument($document);
 
 Každý vlastný krok musí implementovať `UblValidationStageInterface`, vrátiť verzie pravidiel cez `ruleVersions()` (alebo prázdne pole, ak ich nemá) a mať stabilné, unikátne ID, ktoré nie je prázdne ani čisto číselné. Laravel kontajner vytvorí triedy uvedené v konfigurácii. Predvolený hlavičkový stage vytvára iba doplnkový nález BR-CO-25; ostatné hlavičkové pravidlá ponecháva Schematronu.
 
+## Príprava odchádzajúceho dokumentu
+
+`PreparationPipeline` zloží kontroly hotového `OutboundDocumentPayload` do jedného výsledku. Je to voliteľná pomôcka: hostiteľ ju spúšťa výslovne, odosielacie adaptéry ju nevolajú a connector nič neukladá ani neprekladá do textov pre používateľa. Používa tie isté samostatné služby ako vyššie (načítanie XML, lokálna pipeline, Discovery a vzdialená validácia), takže poradie a skladbu určuje hostiteľ.
+
+Kroky sa skladajú do skupín. Kroky jednej skupiny bežia nezávisle od seba; skupina sa spustí, len ak v predchádzajúcich skupinách nezlyhal žiadny výsledok, inak sa jej výsledky preskočia s dôvodom `PreparationStepResult::REASON_BLOCKED`. Preskočený výsledok (napríklad vypnutá lokálna validácia, `REASON_DISABLED`) ďalšiu skupinu neblokuje.
+
+```php
+use DreaM1\EfakturaConnector\Core\Documents\Preparation\LocalUblValidationStep;
+use DreaM1\EfakturaConnector\Core\Documents\Preparation\PreparationPipeline;
+use DreaM1\EfakturaConnector\Core\Documents\Preparation\ProviderValidationStep;
+use DreaM1\EfakturaConnector\Core\Documents\Preparation\ReadUblDocumentStep;
+use DreaM1\EfakturaConnector\Core\Documents\Preparation\RecipientCapabilityStep;
+
+$pipeline = new PreparationPipeline([
+    [new ReadUblDocumentStep($loader, $reader)],
+    [new LocalUblValidationStep($localValidator)],
+    [new RecipientCapabilityStep($recipientCheck), new ProviderValidationStep($providerCheck)],
+]);
+
+$report = $pipeline->run($payload);
+
+if (! $report->isPassed()) {
+    $failure = $report->firstFailure(); // PreparationStepResult
+    $failure->id();                     // napr. "document", "schema", "recipient"
+    $failure->failure();                // výnimka konektora, ak kontrola zlyhala výnimkou
+    $failure->validation();             // nálezy lokálneho kroku, ak zlyhal nálezmi
+}
+
+$report->document();     // UblDocument načítaný krokom ReadUblDocumentStep
+$report->ruleVersions(); // verzie pravidiel lokálnej validácie
+```
+
+| Krok | ID výsledkov | Poznámka |
+|---|---|---|
+| `ReadUblDocumentStep` | `document` | Bezpečne načíta XML a prečíta údaje dokumentu; obe uloží do `PreparationReportBuilder` pre ďalšie kroky. |
+| `LocalUblValidationStep` | predvolene `schema`, `peppol_billing_header`, `peppol_schematron` | Jeden výsledok na každý stage lokálnej pipeline; ID zodpovedajú stage-om validátora a výsledky iných stage-ov sa ignorujú. Potrebuje XML z `ReadUblDocumentStep` v skoršej skupine; v tej istej skupine by vyhodil `InvariantViolationException`, ktorú pipeline nezachytáva. Prázdne pole ID odmietne `InvalidInputException`. Parameter `$enabled = false` výsledky preskočí. |
+| `RecipientCapabilityStep` | `recipient` | Discovery príjemcu pre typ dokumentu a proces z payloadu. |
+| `ProviderValidationStep` | `provider` | `POST /v1/validate-document` ako odosielateľ payloadu. |
+
+`PreparationReport` je po návrate z `run()` nemenný; kroky počas behu zapisujú do `PreparationReportBuilder`, z ktorého pipeline report vytvorí.
+
+Zlyhanie kroku výnimkou `EFakturaException` pipeline zapíše ako zlyhanie všetkých jeho výsledkov, ktoré ešte nemajú výsledok. Iné výnimky (chyba programátora, `InvalidInputException`) sa nezachytávajú. Vlastný krok implementuje `PreparationStepInterface` (`ids()` a `run()`, ktoré dostane `PreparationReportBuilder`), výsledky zapisuje do `PreparationReportBuilder` cez `record()` a môže niesť vlastné ID.
+
+Predbežná kontrola draftu (`PeppolBillingDraftRules`) beží pred zápisom XML a pracuje s `UblDocumentDraft`, nie s payloadom, preto nie je súčasťou tejto pipeline.
+
 ## Interpretácia výsledkov
 
 - `UblValidationIssueInterface` definuje spoločnú metódu `severity()` pre všetky typy nálezov. Stav validačného kroku sa určuje priamo podľa závažnosti, bez vytvárania normalizovaného nálezu.
