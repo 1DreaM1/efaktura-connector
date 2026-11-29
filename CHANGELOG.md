@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.2.0 - 2026-11-29
+
 - Added the opt-in `Core\Documents\Preparation\PreparationPipeline`: it runs the document load, local UBL validation, recipient Discovery and provider validation steps in ordered groups and returns one immutable `PreparationReport`; steps write into a `PreparationReportBuilder`. The sending adapters do not run it.
 
 ## 0.1.0 - 2026-11-27
