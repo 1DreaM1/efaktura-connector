@@ -995,7 +995,7 @@ Registry obsahuje tieto základné zoznamy; `identifiers()` vráti dostupné ide
 | `CodeListIdentifiers::CURRENCIES` | Meny ISO 4217 z pribaleného vydania Peppol Billing. |
 | `CodeListIdentifiers::UNITS` | Kanonické jednotky UN/ECE Recommendation 20. |
 | `CodeListIdentifiers::ELECTRONIC_ADDRESS_SCHEMES` | Schémy EAS pre UBL `EndpointID`. |
-| `CodeListIdentifiers::PARTICIPANT_IDENTIFIER_SCHEMES` | Aktívne a registrovateľné transportné schémy z eDEC 9.7. |
+| `CodeListIdentifiers::PARTICIPANT_IDENTIFIER_SCHEMES` | Aktívne a registrovateľné transportné schémy z eDEC 9.8. |
 | `CodeListIdentifiers::UBL_DOCUMENT_TYPES` | Kódy typov Invoice z `DocumentTypeCode`. |
 | `CodeListIdentifiers::ADDITIONAL_DOCUMENT_TYPES` | Kódy typov referenčných dokumentov z `AdditionalDocumentTypeCode`. |
 | `CodeListIdentifiers::TAX_SCHEMES` | Kódy daňových schém z `TaxSchemeCode`. |
