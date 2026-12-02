@@ -175,6 +175,7 @@ function layout(file, title, desc, active, inner, extra) {
 <meta name="description" content="${escH(desc)}">
 <title>${escH(title)} – Wiki eFaktúra Connector</title>
 <script>try{var t=localStorage.getItem('wiki-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="assets/wiki.css">
 </head>
 <body>

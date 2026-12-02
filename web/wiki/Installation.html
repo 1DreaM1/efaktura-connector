@@ -6,6 +6,7 @@
 <meta name="description" content="Inštalácia a požiadavky">
 <title>Inštalácia a požiadavky – Wiki eFaktúra Connector</title>
 <script>try{var t=localStorage.getItem('wiki-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="assets/wiki.css">
 </head>
 <body>
@@ -34,7 +35,7 @@
 <main class="page" id="main">
 <div class="tabs"><div class="tl"><a class="on" href="Installation.html">Stránka</a><a href="vsetky-stranky.html">Všetky stránky</a></div><div class="tr"><a href="https://github.com/1DreaM1/efaktura-connector/edit/main/docs/wiki/Installation.md" rel="noopener">Upraviť zdroj</a><a href="https://github.com/1DreaM1/efaktura-connector/commits/main/docs/wiki/Installation.md" rel="noopener">História</a></div></div>
 <article id="content">
-<div class="crumbs"><a href="index.html">Wiki</a><i>›</i><a href="vsetky-stranky.html#g-začíname">Začíname</a></div><h1 class="title">Inštalácia a požiadavky</h1><div class="sub"><span class="chip">Čítanie ≈ 3 min</span><span class="chip">7 sekcií</span><span class="chip">Upravené 27. 11. 2026</span></div>
+<div class="crumbs"><a href="index.html">Wiki</a><i>›</i><a href="vsetky-stranky.html#g-začíname">Začíname</a></div><h1 class="title">Inštalácia a požiadavky</h1><div class="sub"><span class="chip">Čítanie ≈ 3 min</span><span class="chip">6 sekcií</span><span class="chip">Upravené 2. 12. 2026</span></div>
 <div class="pagegrid"><div class="body"><h2 id="požiadavky"><span class="mw-h">Požiadavky</span><a class="anchor" href="#požiadavky" aria-label="Odkaz na sekciu">¶</a><span class="edit">[<a href="https://github.com/1DreaM1/efaktura-connector/edit/main/docs/wiki/Installation.md" rel="noopener">upraviť zdroj</a>]</span></h2>
 <ul>
 <li>PHP 7.4 alebo novšie.</li>
@@ -47,10 +48,6 @@
 <h2 id="inštalácia-cez-composer"><span class="mw-h">Inštalácia cez Composer</span><a class="anchor" href="#inštalácia-cez-composer" aria-label="Odkaz na sekciu">¶</a><span class="edit">[<a href="https://github.com/1DreaM1/efaktura-connector/edit/main/docs/wiki/Installation.md" rel="noopener">upraviť zdroj</a>]</span></h2>
 <p>Balík je zverejnený na <a href="https://packagist.org/packages/dream1/efaktura-connector" class="ext" rel="noopener">Packagist</a>. Nainštalujte ho v koreňovom adresári hostiteľskej aplikácie:</p>
 <div class="codebox"><pre tabindex="0"><code class="language-sh" data-lang="sh">composer require dream1/efaktura-connector</code></pre></div>
-<h2 id="vývojová-verzia-z-vetvy-main"><span class="mw-h">Vývojová verzia z vetvy main</span><a class="anchor" href="#vývojová-verzia-z-vetvy-main" aria-label="Odkaz na sekciu">¶</a><span class="edit">[<a href="https://github.com/1DreaM1/efaktura-connector/edit/main/docs/wiki/Installation.md" rel="noopener">upraviť zdroj</a>]</span></h2>
-<p>Nevydanú verziu z vetvy <code class="nb">main</code> môžete vyžiadať explicitne; Packagist ju ponúka ako <code class="nb">dev-main</code>:</p>
-<div class="codebox"><pre tabindex="0"><code class="language-sh" data-lang="sh">composer require dream1/efaktura-connector:dev-main</code></pre></div>
-<p>Explicitná požiadavka <code class="nb">:dev-main</code> funguje aj pri <code class="nb">minimum-stability</code> nastavenom na <code class="nb">stable</code>. Vývojová verzia nemá záruku kompatibility; v produkcii používajte vydané verzie.</p>
 <h2 id="po-inštalácii"><span class="mw-h">Po inštalácii</span><a class="anchor" href="#po-inštalácii" aria-label="Odkaz na sekciu">¶</a><span class="edit">[<a href="https://github.com/1DreaM1/efaktura-connector/edit/main/docs/wiki/Installation.md" rel="noopener">upraviť zdroj</a>]</span></h2>
 <p><strong>Laravel.</strong> Service provider sa zaregistruje sám cez Composer package discovery. Ďalej:</p>
 <ol>
@@ -81,11 +78,11 @@ composer test</code></pre></div>
 <li><a href="Laravel.html">Laravel bridge</a></li>
 </ul>
 </details>
-</div><aside class="rail"><nav class="toc" id="toc" aria-label="Obsah stránky"><div class="toch"><b>Obsah</b> <button type="button" id="toct" aria-expanded="true">skryť</button></div><ol><li class="t2"><a href="#požiadavky"><span class="n">1</span> <span class="x">Požiadavky</span></a></li><li class="t2"><a href="#inštalácia-cez-composer"><span class="n">2</span> <span class="x">Inštalácia cez Composer</span></a></li><li class="t2"><a href="#vývojová-verzia-z-vetvy-main"><span class="n">3</span> <span class="x">Vývojová verzia z vetvy main</span></a></li><li class="t2"><a href="#po-inštalácii"><span class="n">4</span> <span class="x">Po inštalácii</span></a></li><li class="t2"><a href="#autoload"><span class="n">5</span> <span class="x">Autoload</span></a></li><li class="t2"><a href="#overenie-balíka"><span class="n">6</span> <span class="x">Overenie balíka</span></a></li><li class="t2"><a href="#validačné-zdroje"><span class="n">7</span> <span class="x">Validačné zdroje</span></a></li></ol></nav></aside></div>
+</div><aside class="rail"><nav class="toc" id="toc" aria-label="Obsah stránky"><div class="toch"><b>Obsah</b> <button type="button" id="toct" aria-expanded="true">skryť</button></div><ol><li class="t2"><a href="#požiadavky"><span class="n">1</span> <span class="x">Požiadavky</span></a></li><li class="t2"><a href="#inštalácia-cez-composer"><span class="n">2</span> <span class="x">Inštalácia cez Composer</span></a></li><li class="t2"><a href="#po-inštalácii"><span class="n">3</span> <span class="x">Po inštalácii</span></a></li><li class="t2"><a href="#autoload"><span class="n">4</span> <span class="x">Autoload</span></a></li><li class="t2"><a href="#overenie-balíka"><span class="n">5</span> <span class="x">Overenie balíka</span></a></li><li class="t2"><a href="#validačné-zdroje"><span class="n">6</span> <span class="x">Validačné zdroje</span></a></li></ol></nav></aside></div>
 <div class="pn"><a href="index.html"><small>← Predchádzajúca</small><b>Domov</b></a><a class="nx" href="Configuration.html"><small>Ďalšia →</small><b>Konfigurácia</b></a></div><section class="also"><h2 class="plain">Pozri aj</h2><ul><li><a href="index.html">Domov</a></li><li><a href="Configuration.html">Konfigurácia</a></li><li><a href="Transport-and-Authentication.html">Transport a autentifikácia</a></li></ul><h2 class="plain">Odkazuje sem</h2><ul><li><a href="index.html">Konektor eFaktúr</a></li><li><a href="Configuration.html">Konfigurácia</a></li></ul></section>
 </article>
 <footer class="ft"><div class="cats"><b>Kategória:</b> <a href="vsetky-stranky.html#g-začíname">Začíname</a></div>
-<div class="meta">Naposledy upravené: 27. 11. 2026 · <a href="https://github.com/1DreaM1/efaktura-connector/blob/main/docs/wiki/Installation.md" rel="noopener">zdrojový súbor</a> · <a href="https://github.com/1DreaM1/efaktura-connector/commits/main/docs/wiki/Installation.md" rel="noopener">história</a></div><p class="lic">Wiki je súčasťou repozitára <a href="https://github.com/1DreaM1/efaktura-connector" rel="noopener">dream1/efaktura-connector</a> a šíri sa pod licenciou MIT. Stránky sa generujú zo zdrojov <code>docs/wiki</code> príkazom <code>node tools/build-wiki.js</code>.</p></footer>
+<div class="meta">Naposledy upravené: 2. 12. 2026 · <a href="https://github.com/1DreaM1/efaktura-connector/blob/main/docs/wiki/Installation.md" rel="noopener">zdrojový súbor</a> · <a href="https://github.com/1DreaM1/efaktura-connector/commits/main/docs/wiki/Installation.md" rel="noopener">história</a></div><p class="lic">Wiki je súčasťou repozitára <a href="https://github.com/1DreaM1/efaktura-connector" rel="noopener">dream1/efaktura-connector</a> a šíri sa pod licenciou MIT. Stránky sa generujú zo zdrojov <code>docs/wiki</code> príkazom <code>node tools/build-wiki.js</code>.</p></footer>
 </main>
 </div>
 <script src="assets/search-index.js"></script>

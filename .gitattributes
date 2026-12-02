@@ -11,6 +11,7 @@
 /.codex/ export-ignore
 /.editorconfig export-ignore
 /.gitleaks.toml export-ignore
+/.gitleaksignore export-ignore
 /.github/ export-ignore
 /.gitignore export-ignore
 /.php-cs-fixer.dist.php export-ignore
