@@ -5,7 +5,6 @@
 
 - [Požiadavky](#požiadavky)
 - [Inštalácia cez Composer](#inštalácia-cez-composer)
-- [Vývojová verzia z vetvy main](#vývojová-verzia-z-vetvy-main)
 - [Po inštalácii](#po-inštalácii)
 - [Autoload](#autoload)
 - [Overenie balíka](#overenie-balíka)
@@ -30,16 +29,6 @@ Balík je zverejnený na [Packagist](https://packagist.org/packages/dream1/efakt
 ```sh
 composer require dream1/efaktura-connector
 ```
-
-## Vývojová verzia z vetvy main
-
-Nevydanú verziu z vetvy `main` môžete vyžiadať explicitne; Packagist ju ponúka ako `dev-main`:
-
-```sh
-composer require dream1/efaktura-connector:dev-main
-```
-
-Explicitná požiadavka `:dev-main` funguje aj pri `minimum-stability` nastavenom na `stable`. Vývojová verzia nemá záruku kompatibility; v produkcii používajte vydané verzie.
 
 ## Po inštalácii
 
