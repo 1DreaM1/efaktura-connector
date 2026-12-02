@@ -22,14 +22,14 @@ class PeppolSchematronValidatorTest extends TestCase
 {
     use RequiresSaxonRuntime;
 
-    public function testUsesTheOfficialPeppol2026Q4MrRuleSet(): void
+    public function testUsesTheOfficialPeppol310RuleSet(): void
     {
         $stylesheets      = ValidationResources::schematronStylesheets();
         $peppolStylesheet = $stylesheets[1];
         $sourcePath       = ResourcePath::join(dirname($peppolStylesheet), 'PEPPOL-EN16931-UBL.sch');
 
-        $this->assertSame('2026-Q4-MR', ValidationResources::PEPPOL_RULES_RELEASE);
-        $this->assertSame('peppol-3.0.22-2026-Q4-MR', basename(dirname($peppolStylesheet)));
+        $this->assertSame('2026-11', ValidationResources::PEPPOL_RULES_RELEASE);
+        $this->assertSame('peppol-3.1.0-2026-11', basename(dirname($peppolStylesheet)));
         $this->assertFileExists($peppolStylesheet);
         $source = new DOMDocument();
         $this->assertTrue($source->load($sourcePath));
@@ -39,7 +39,7 @@ class PeppolSchematronValidatorTest extends TestCase
 
         foreach (['R054', 'R055', 'R056-1', 'R056-2', 'R057'] as $rule) {
             $assert = $xpath->query("//sch:assert[@id='PEPPOL-COMMON-$rule']")->item(0);
-            $this->assertNotNull($assert, 'Missing Q4 rule PEPPOL-COMMON-' . $rule);
+            $this->assertNotNull($assert, 'Missing rule PEPPOL-COMMON-' . $rule);
             $this->assertSame('fatal', $assert->getAttribute('flag'));
         }
 
@@ -48,7 +48,7 @@ class PeppolSchematronValidatorTest extends TestCase
                 'PEPPOL-COMMON-R058',
                 'PEPPOL-COMMON-R059',
                 'PEPPOL-COMMON-R062',
-                'PEPPOL-EN16931-R140',
+                'PEPPOL-EN16931-R141',
                 'PEPPOL-EN16931-R276',
                 'SK-R-001',
                 'SK-R-007',
@@ -57,11 +57,16 @@ class PeppolSchematronValidatorTest extends TestCase
             $this->assertSame(
                 1,
                 $xpath->query("//sch:assert[@id='$ruleId']")->length,
-                'Missing Q4 rule ' . $ruleId
+                'Missing rule ' . $ruleId
             );
         }
 
         $this->assertSame(0, $xpath->query("//sch:assert[@id='GR-R-001-5']")->length);
+
+        // 3.1.0 does not ship cardinality rules that only repeat a 1..1 constraint of the UBL 2.1 schema.
+        foreach ([140, 147, 157, 163, 171, 180, 198, 201, 209, 216, 226, 232, 236, 243, 251, 266, 269] as $number) {
+            $this->assertSame(0, $xpath->query("//sch:assert[@id='PEPPOL-EN16931-R$number']")->length);
+        }
     }
 
     public function testReturnsFindingsFromBothRuleSetsAndTreatsWarningsAsNonBlocking(): void
@@ -92,7 +97,7 @@ class PeppolSchematronValidatorTest extends TestCase
         $validator = new PeppolSchematronValidator(new UblSchematronReportParser(), $runner);
         $this->assertSame([
             'cen_en16931'        => '1.3.17',
-            'peppol_bis_billing' => '3.0.22',
+            'peppol_bis_billing' => '3.1.0',
         ], $validator->ruleVersions());
 
         $result = $validator->validateDocument($document);

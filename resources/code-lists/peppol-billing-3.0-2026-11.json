@@ -1,13 +1,13 @@
 {
-    "peppol_release":  "2026-Q4-MR",
+    "peppol_release":  "2026-11",
     "published_at":  "2026-11-23",
-    "source":  "https://test-docs.peppol.eu/poacc/billing/3.0/2026-Q4-MR/codelist/",
+    "source":  "https://test-docs.peppol.eu/poacc/billing/3.0/codelist/",
     "lists":  {
                   "icd":  {
                               "title":  "ISO 6523 ICD list",
                               "identifier":  "ICD",
                               "version":  null,
-                              "source":  "https://test-docs.peppol.eu/poacc/billing/3.0/2026-Q4-MR/codelist/ICD/",
+                              "source":  "https://test-docs.peppol.eu/poacc/billing/3.0/codelist/ICD/",
                               "codes":  {
                                             "0002":  "System Information et Repertoire des Entreprise et des Etablissements: SIRENE",
                                             "0003":  "Codification Numerique des Etablissments Financiers En Belgique",
@@ -251,14 +251,17 @@
                                             "0245":  "Tax identification number (DIČ), Slovakia",
                                             "0246":  "German Electronic Business Address",
                                             "0247":  "Name unknown",
-                                            "0248":  "Oman Value Added Tax Identification Number (VATIN)"
+                                            "0248":  "Oman Value Added Tax Identification Number (VATIN)",
+                                            "0249":  "The Chamber of Commerce \u0026 Industry St. Eustatius \u0026 Saba establishment number",
+                                            "0250":  "SECD - Siemens Energy Classification Dictionary",
+                                            "0251":  "The Bonaire Chamber of Commerce and Industry establishment number."
                                         }
                           },
                   "vat_category":  {
                                        "title":  "Duty or tax or fee category code (Peppol subset of UNCL5305)",
                                        "identifier":  "UNCL5305",
                                        "version":  "D.16B",
-                                       "source":  "https://test-docs.peppol.eu/poacc/billing/3.0/2026-Q4-MR/codelist/UNCL5305/",
+                                       "source":  "https://test-docs.peppol.eu/poacc/billing/3.0/codelist/UNCL5305/",
                                        "codes":  {
                                                      "AE":  "Vat Reverse Charge",
                                                      "B":  "Transferred (VAT), In Italy",
@@ -276,7 +279,7 @@
                                     "title":  "Item type identification code (UNCL7143)",
                                     "identifier":  "UNCL7143",
                                     "version":  "D.19A",
-                                    "source":  "https://test-docs.peppol.eu/poacc/billing/3.0/2026-Q4-MR/codelist/UNCL7143/",
+                                    "source":  "https://test-docs.peppol.eu/poacc/billing/3.0/codelist/UNCL7143/",
                                     "codes":  {
                                                   "AA":  "Product version number",
                                                   "AB":  "Assembly",
@@ -469,7 +472,7 @@
                                        "title":  "Invoice type code (UNCL1001 subset)",
                                        "identifier":  "UNCL1001-inv",
                                        "version":  "D.16B",
-                                       "source":  "https://test-docs.peppol.eu/poacc/billing/3.0/2026-Q4-MR/codelist/UNCL1001-inv/",
+                                       "source":  "https://test-docs.peppol.eu/poacc/billing/3.0/codelist/UNCL1001-inv/",
                                        "codes":  {
                                                      "71":  "Request for payment",
                                                      "80":  "Debit note related to goods or services",
@@ -504,7 +507,7 @@
                                            "title":  "Credit note type code (UNCL1001 subset)",
                                            "identifier":  "UNCL1001-cn",
                                            "version":  "D.16B",
-                                           "source":  "https://test-docs.peppol.eu/poacc/billing/3.0/2026-Q4-MR/codelist/UNCL1001-cn/",
+                                           "source":  "https://test-docs.peppol.eu/poacc/billing/3.0/codelist/UNCL1001-cn/",
                                            "codes":  {
                                                          "81":  "Credit note related to goods or services",
                                                          "83":  "Credit note related to financial adjustments",
@@ -517,7 +520,7 @@
                                                  "title":  "Invoiced object identifier scheme (UNCL 1153)",
                                                  "identifier":  "UNCL1153",
                                                  "version":  "D.16B",
-                                                 "source":  "https://test-docs.peppol.eu/poacc/billing/3.0/2026-Q4-MR/codelist/UNCL1153/",
+                                                 "source":  "https://test-docs.peppol.eu/poacc/billing/3.0/codelist/UNCL1153/",
                                                  "codes":  {
                                                                "AAA":  "Order acknowledgement document identifier",
                                                                "AAB":  "Proforma invoice document identifier",
@@ -1343,7 +1346,7 @@
                                         "title":  "VAT date code (UNCL2005 subset)",
                                         "identifier":  "UNCL2005",
                                         "version":  "D.16B",
-                                        "source":  "https://test-docs.peppol.eu/poacc/billing/3.0/2026-Q4-MR/codelist/UNCL2005/",
+                                        "source":  "https://test-docs.peppol.eu/poacc/billing/3.0/codelist/UNCL2005/",
                                         "codes":  {
                                                       "3":  "Invoice document issue date time",
                                                       "35":  "Delivery date/time, actual",
@@ -1354,7 +1357,7 @@
                                         "title":  "Payment means code (UNCL4461)",
                                         "identifier":  "UNCL4461",
                                         "version":  "D.16B",
-                                        "source":  "https://test-docs.peppol.eu/poacc/billing/3.0/2026-Q4-MR/codelist/UNCL4461/",
+                                        "source":  "https://test-docs.peppol.eu/poacc/billing/3.0/codelist/UNCL4461/",
                                         "codes":  {
                                                       "1":  "Instrument not defined",
                                                       "2":  "Automated clearing house credit",
@@ -1446,7 +1449,7 @@
                                            "title":  "Allowance reason codes (UNCL5189 subset)",
                                            "identifier":  "UNCL5189",
                                            "version":  "D.16B",
-                                           "source":  "https://test-docs.peppol.eu/poacc/billing/3.0/2026-Q4-MR/codelist/UNCL5189/",
+                                           "source":  "https://test-docs.peppol.eu/poacc/billing/3.0/codelist/UNCL5189/",
                                            "codes":  {
                                                          "41":  "Bonus for works ahead of schedule",
                                                          "42":  "Other bonus",
@@ -1473,7 +1476,7 @@
                                         "title":  "Charge reason code (UNCL7161)",
                                         "identifier":  "UNCL7161",
                                         "version":  "D.16B",
-                                        "source":  "https://test-docs.peppol.eu/poacc/billing/3.0/2026-Q4-MR/codelist/UNCL7161/",
+                                        "source":  "https://test-docs.peppol.eu/poacc/billing/3.0/codelist/UNCL7161/",
                                         "codes":  {
                                                       "AA":  "Advertising",
                                                       "AAA":  "Telecommunication",
@@ -1659,7 +1662,7 @@
                                "title":  "Mime code (IANA subset)",
                                "identifier":  "MimeCode",
                                "version":  "1.0",
-                               "source":  "https://test-docs.peppol.eu/poacc/billing/3.0/2026-Q4-MR/codelist/MimeCode/",
+                               "source":  "https://test-docs.peppol.eu/poacc/billing/3.0/codelist/MimeCode/",
                                "codes":  {
                                              "application/pdf":  "application/pdf",
                                              "application/vnd.oasis.opendocument.spreadsheet":  "application/vnd.oasis.opendocument.spreadsheet",
@@ -1673,7 +1676,7 @@
                                "title":  "SEPA indicator",
                                "identifier":  "SEPA",
                                "version":  "1.0",
-                               "source":  "https://test-docs.peppol.eu/poacc/billing/3.0/2026-Q4-MR/codelist/SEPA/",
+                               "source":  "https://test-docs.peppol.eu/poacc/billing/3.0/codelist/SEPA/",
                                "codes":  {
                                              "SEPA":  "SEPA unique bank assigned creditor identifier"
                                          }
@@ -1682,8 +1685,26 @@
                                 "title":  "VATEX code list",
                                 "identifier":  "vatex",
                                 "version":  null,
-                                "source":  "https://test-docs.peppol.eu/poacc/billing/3.0/2026-Q4-MR/codelist/vatex/",
+                                "source":  "https://test-docs.peppol.eu/poacc/billing/3.0/codelist/vatex/",
                                 "codes":  {
+                                              "VATEX-ES-IGIC1TR":  "Exempt based on Chapter I of the Consolidated Text approved by Legislative Decree 1/2025",
+                                              "VATEX-ES-IGIC11":  "Exempt based on Article 11 of Law 20/1991 of 7 June",
+                                              "VATEX-ES-IGIC12":  "Exempt based on Article 12 of Law 20/1991 of 7 June",
+                                              "VATEX-ES-IGIC13":  "Exempt based on Article 13 of Law 20/1991 of 7 June",
+                                              "VATEX-ES-IGIC25":  "Exempt based on Article 25 of Law 19/1994 of 6 July",
+                                              "VATEX-ES-IGIC47":  "Exempt based on Article 47 of Law 19/1994 of 6 July",
+                                              "VATEX-ES-IGIC90":  "Exempt based on Article 90 of the Consolidated Text approved by Legislative Decree 1/2025",
+                                              "VATEX-ES-IPSI7":  "Exempt based on Article 7 of Law 8/1991 of 25 March",
+                                              "VATEX-ES-IPSI8":  "Exempt based on Article 8 of Law 8/1991 of 25 March",
+                                              "VATEX-ES-IVA20":  "Exempt based on Article 20 of Law 37/1992 of 28 December",
+                                              "VATEX-ES-IVA21":  "Exempt based on Article 21 of Law 37/1992 of 28 December",
+                                              "VATEX-ES-IVA22":  "Exempt based on Article 22 of Law 37/1992 of 28 December",
+                                              "VATEX-ES-IVA23/24":  "Exempt based on Articles 23/24 of Law 37/1992 of 28 December",
+                                              "VATEX-ES-IVA25":  "Exempt based on Article 25 of Law 37/1992 of 28 December",
+                                              "VATEX-ES-IVA140BIS":  "Exempt based on Article 140 bis of Law 37/1992 of 28 December",
+                                              "VATEX-ES-N1":  "Transaction not subject to VAT based on Articles 7 and 15 of Law 37/1992 of 28 December, Article 9 of Law 20/1991 of 7 June, Article 6 of Law 8/1991 of 25 March, and others",
+                                              "VATEX-ES-N2":  "Transaction not subject to VAT based on place-of-supply rules",
+                                              "VATEX-ES-OTROS":  "Exempt based on other grounds",
                                               "VATEX-EU-79-C":  "Exempt based on article 79, point c of Council Directive 2006/112/EC",
                                               "VATEX-EU-132":  "Exempt based on article 132 of Council Directive 2006/112/EC",
                                               "VATEX-EU-132-1A":  "Exempt based on article 132, section 1 (a) of Council Directive 2006/112/EC",

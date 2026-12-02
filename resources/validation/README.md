@@ -8,13 +8,13 @@ Konektor poskytuje lokálne validátory; hostiteľ určuje, kedy ich zavolá v t
 
 - podľa UBL 2.1 Invoice alebo CreditNote XSD od OASIS vrátane importovaných spoločných schém;
 - podľa CEN/EN 16931 UBL Schematron 1.3.17;
-- podľa OpenPeppol Peppol BIS Billing UBL Schematron 3.0.22 z vydania `2026-Q4-MR`.
+- podľa OpenPeppol Peppol BIS Billing UBL Schematron 3.1.0 z vydania `2026-11`.
 
-K 23. 11. 2026 sú pribalené [CEN EN 16931 artefakty](https://github.com/ConnectingEurope/eInvoicing-EN16931/releases/tag/validation-1.3.17) 1.3.17 (vydané 12. 10. 2026) a úplný oficiálny UBL Schematron [OpenPeppol BIS Billing 3.0.22](https://test-docs.peppol.eu/poacc/billing/3.0/2026-Q4-MR/) z vydania `2026-Q4-MR`, publikovaného 23. 11. 2026 a povinného od 24. 2. 2027. Peppol vydanie uvádza svoje EN 16931 artefakty 1.3.16; konektor nezávisle spúšťa vybraný CEN balík 1.3.17. Zdrojový Schematron je pripnutý v `peppol-3.0.22-2026-Q4-MR/` a jeho SHA-256 je `907FEAE87454F181CF364DA757A4E33D7C48AD9B72EF316601B364696524B230`. Balík používa finálnu špecifikáciu [OASIS UBL 2.1](https://docs.oasis-open.org/ubl/os-UBL-2.1/UBL-2.1.html). Pri budúcej zmene overte nové upstream vydania; tento dátum nie je automatickou zárukou kompatibility vzdialeného Gateway validátora.
+K 23. 11. 2026 sú pribalené [CEN EN 16931 artefakty](https://github.com/ConnectingEurope/eInvoicing-EN16931/releases/tag/validation-1.3.17) 1.3.17 (vydané 12. 10. 2026) a úplný oficiálny UBL Schematron [OpenPeppol BIS Billing 3.1.0](https://test-docs.peppol.eu/poacc/billing/3.0/) z vydania `2026-11`, publikovaného 23. 11. 2026 a povinného od 22. 2. 2027. Peppol vydanie uvádza EN 16931 artefakty 1.3.17, rovnako ako balík CEN, ktorý konektor spúšťa samostatne. OpenPeppol nepublikuje verziovanú URL pre toto vydanie (`files/` vždy ukazuje na najnovšie), preto je zdrojový Schematron pripnutý v `peppol-3.1.0-2026-11/` a jeho SHA-256 je `6436303F7A2C1A4BF5EDDD5C89FB0C60E2D563CD725F2AB12B2FD5AD98680AD6`. Predchádzajúca sada `peppol-3.0.22-2026-Q4-MR/` zostáva v repozitári len pre dohľadateľnosť. Balík používa finálnu špecifikáciu [OASIS UBL 2.1](https://docs.oasis-open.org/ubl/os-UBL-2.1/UBL-2.1.html). Pri budúcej zmene overte nové upstream vydania; tento dátum nie je automatickou zárukou kompatibility vzdialeného Gateway validátora.
 
 Schematron zdroje sú preložené do XSLT 2.0 cez SchXslt 1.10.1 a vykonáva ich Saxon-HE 12.10. Parser zachováva failed-assert záznamy so závažnosťou error, warning a info; chýbajúci alebo neznámy príznak považuje za error. V zloženom `LocalUblValidationResult` upozornenia a informačné nálezy samy osebe neblokujú `isValid()`, ale vynechané nálezy áno, pretože ich závažnosť nie je známa. Hostiteľská aplikácia môže navyše zavolať validačnú službu Peppol Gateway, ktorej pravidlá môžu mať inú verziu než lokálne súbory.
 
-Oficiálny Peppol Schematron pre `2026-Q4-MR` obsahuje slovenské pravidlá `SK-R-001` až `SK-R-007`, ktoré kontroluje predvolený Laravel pipeline. Samostatný PHP krok `PeppolSlovakBillingValidationStage` je dostupný pre vlastné pipeline, ktoré tieto pravidlá v Schematrone nespúšťajú. Pravidlá sú publikované v [oficiálnom UBL balíku](https://test-docs.peppol.eu/poacc/billing/3.0/2026-Q4-MR/rules/ubl-peppol/) a zmeny vydania opisujú [poznámky k vydaniu](https://test-docs.peppol.eu/poacc/billing/3.0/2026-Q4-MR/release-notes/).
+Oficiálny Peppol Schematron pre `2026-11` obsahuje slovenské pravidlá `SK-R-001` až `SK-R-007`, ktoré kontroluje predvolený Laravel pipeline. Samostatný PHP krok `PeppolSlovakBillingValidationStage` je dostupný pre vlastné pipeline, ktoré tieto pravidlá v Schematrone nespúšťajú. Pravidlá sú publikované v [oficiálnom UBL balíku](https://test-docs.peppol.eu/poacc/billing/3.0/rules/ubl-peppol/) a zmeny vydania opisujú [poznámky k vydaniu](https://test-docs.peppol.eu/poacc/billing/3.0/release-notes/).
 
 ## Požiadavky pri spustení
 
@@ -43,7 +43,7 @@ Aktualizuj zdrojové `.sch` súbory, skompilované `.xsl`, verziu použitú vali
        "-xsl:$compiler" `
        "-o:$(Join-Path $rules 'CEN-EN16931-UBL.xsl')"
 
-   $rules = Join-Path $validation 'peppol-3.0.22-2026-Q4-MR'
+   $rules = Join-Path $validation 'peppol-3.1.0-2026-11'
    java -cp $classpath net.sf.saxon.Transform `
        "-s:$(Join-Path $rules 'PEPPOL-EN16931-UBL.sch')" `
        "-xsl:$compiler" `
@@ -75,7 +75,7 @@ Ak sa mení verzia UBL, zosúlaď schémy s `src/Core/Ubl/UblVersion.php`, gener
 
 - **UBL XSD:** [OASIS UBL 2.1](https://docs.oasis-open.org/ubl/os-UBL-2.1/UBL-2.1.html). Autorské práva a oznámenia zostávajú v súboroch XSD.
 - **CEN Schematron:** [CEN EN16931 validation artefacts, tag `validation-1.3.17`](https://github.com/ConnectingEurope/eInvoicing-EN16931/releases/tag/validation-1.3.17); licenčný text EUPL 1.2 je v `cen-1.3.17/notices/EUPL-1.2-en.pdf`.
-- **Peppol Schematron:** oficiálny [UBL zdroj pre vydanie `2026-Q4-MR`](https://test-docs.peppol.eu/poacc/billing/3.0/2026-Q4-MR/files/PEPPOL-EN16931-UBL.sch), publikovaný 23. 11. 2026; SHA-256 je zaznamenaný v `peppol-3.0.22-2026-Q4-MR/README.md`. Obsahuje zmeny pravidiel `2026-Q4-MR` bez lokálnych úprav; licenčný text EUPL 1.2 a licencia kompilátora sú v tomto priečinku.
+- **Peppol Schematron:** oficiálny [UBL zdroj pre vydanie `2026-11`](https://test-docs.peppol.eu/poacc/billing/3.0/files/PEPPOL-EN16931-UBL.sch), publikovaný 23. 11. 2026; SHA-256 je zaznamenaný v `peppol-3.1.0-2026-11/README.md`. Obsahuje zmeny pravidiel 3.1.0 bez lokálnych úprav; licenčný text EUPL 1.2 a licencia kompilátora sú v tomto priečinku.
 - **Kompilátor Schematron:** [SchXslt 1.10.1](https://codeberg.org/SchXslt/schxslt); licenčný text je pri každej sade pravidiel v jej verziovanom priečinku.
 - **Behové prostredie Schematron:** Saxon-HE 12.10 pod MPL 2.0. Licencia a oznámenia knižníc sú v `saxon-he-12.10/notices/`.
 

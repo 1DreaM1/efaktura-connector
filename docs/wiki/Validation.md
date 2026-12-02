@@ -86,7 +86,7 @@ $result = (new LocalUblValidator([$cenStage]))->validateDocument($document);
 
 `UblSchemaValidationInterface`, `PeppolSchematronValidationInterface` a `PeppolBillingRulesInterface` povinne poskytujú verzie svojich pravidiel cez `ruleVersions()`.
 
-Lokálne Schematron artefakty v tomto balíku sú UBL 2.1, CEN/EN 16931 1.3.17 a oficiálny Peppol BIS Billing 3.0.22 z vydania `2026-Q4-MR`. CEN verzia 1.3.17 sa spúšťa samostatne; OpenPeppol uvádza vo svojom Q4-MR balíku EN 16931 artefakty 1.3.16. Oficiálny Peppol `.sch` obsahuje zmeny vydania: pravidlá `PEPPOL-COMMON-R054`, `R055`, `R056-1`, `R056-2` a `R057` majú fatal závažnosť, pridané sú `R058`, `R059` a `R062`, povinné kardinality `PEPPOL-EN16931-R140` až `R276` a slovenské `SK-R-001` až `SK-R-007`. Verzie a cesty spravuje `ValidationResources`; presný zdroj a jeho kontrolný súčet sú v `resources/validation/README.md`.
+Lokálne Schematron artefakty v tomto balíku sú UBL 2.1, CEN/EN 16931 1.3.17 a oficiálny Peppol BIS Billing 3.1.0 z vydania `2026-11`. CEN verzia 1.3.17 sa spúšťa samostatne; OpenPeppol 3.1.0 uvádza vo svojom balíku EN 16931 artefakty tiež vo verzii 1.3.17. Oficiálny Peppol `.sch` obsahuje zmeny vydania: pravidlá `PEPPOL-COMMON-R054`, `R055`, `R056-1`, `R056-2` a `R057` majú fatal závažnosť, pridané sú `R058`, `R059` a `R062`, povinné kardinality `PEPPOL-EN16931-R140` až `R276` (okrem 17 pravidiel, ktoré iba opakujú obmedzenie 1..1 zo schémy UBL 2.1 a už sa nedodávajú) a slovenské `SK-R-001` až `SK-R-007`. Verzie a cesty spravuje `ValidationResources`; presný zdroj a jeho kontrolný súčet sú v `resources/validation/README.md`.
 
 Normatívny kontext poskytujú [OASIS UBL 2.1](https://docs.oasis-open.org/ubl/os-UBL-2.1/UBL-2.1.html), priebežne aktualizovaná [dokumentácia OpenPeppol BIS Billing](https://docs.peppol.eu/poacc/billing/3.0/) a [vydania CEN EN 16931](https://github.com/ConnectingEurope/eInvoicing-EN16931/releases). Konkrétne lokálne `.sch` a `.xsl` súbory a ich licencie sú pripnuté v `resources/validation/`; ich upstream tagy a postup aktualizácie sú v [README validačných podkladov](../../resources/validation/README.md). Verejná dokumentácia môže byť novšia než lokálne pravidlá.
 
@@ -97,8 +97,8 @@ Normatívny kontext poskytujú [OASIS UBL 2.1](https://docs.oasis-open.org/ubl/o
 | Podporovaný koreň a bezpečné XML | UBL 2.1 `Invoice`/`CreditNote`; XML limit a bezpečnostné obmedzenia konektora | `UblXmlDocumentLoader`, `Support\Xml\SecureXmlDocumentParser` |
 | Štrukturálna validácia | `resources/validation/ubl-2.1/xsd/maindoc/UBL-Invoice-2.1.xsd` alebo `UBL-CreditNote-2.1.xsd` s importovanými schémami v `common/` | `UblSchemaValidator`, libxml |
 | CEN pravidlá EN 16931 | `resources/validation/cen-1.3.17/CEN-EN16931-UBL.xsl`, zdrojové `.sch` | `PeppolSchematronValidator`, pribalený Saxon |
-| Peppol BIS Billing | `resources/validation/peppol-3.0.22-2026-Q4-MR/PEPPOL-EN16931-UBL.xsl`, zdrojové `.sch` vrátane slovenských pravidiel | `PeppolSchematronValidator`, pribalený Saxon |
-| Slovenské pravidlá Peppol | `SK-R-001` až `SK-R-007` z vydania `2026-Q4-MR` | Predvolene ich kontroluje Peppol Schematron; `PeppolSlovakBillingValidationStage` použite vo vlastnej pipeline bez týchto pravidiel |
+| Peppol BIS Billing | `resources/validation/peppol-3.1.0-2026-11/PEPPOL-EN16931-UBL.xsl`, zdrojové `.sch` vrátane slovenských pravidiel | `PeppolSchematronValidator`, pribalený Saxon |
+| Slovenské pravidlá Peppol | `SK-R-001` až `SK-R-007` z vydania `2026-11` | Predvolene ich kontroluje Peppol Schematron; `PeppolSlovakBillingValidationStage` použite vo vlastnej pipeline bez týchto pravidiel |
 | BR-CO-25 | Pozitívna faktúra musí mať BT-9 alebo BT-20; pravidlo nie je v pripnutom Schematrone | `PeppolBillingHeaderRules`, `PeppolBillingHeaderValidationStage` |
 | Kontrola poskytovateľom | Gateway `POST /v1/validate-document`; pravidlá nasadené u poskytovateľa | `PeppolGatewayDocumentValidationCheck` |
 
@@ -125,7 +125,7 @@ Kompilované XSLT používa SchXslt 1.10.1; runtime Saxon-HE 12.10 potrebuje Jav
 
 Voliteľný `PeppolBillingDraftRules` kontroluje vybrané údaje dostupné pred serializáciou, napríklad `CustomizationID`, schválený `ProfileID`, menu, krajiny, endpointy, referenciu odberateľa a riadky. Je to skorý preflight; po zápise XML stále spustite XSD a Schematron. Hlavičkový stage tieto kontroly neopakuje, iba dopĺňa samostatné BR-CO-25. `CustomizationID` draftu musí začínať štandardným identifikátorom a nesmie obsahovať `::`, ako stanovuje pravidlo [PEPPOL-EN16931-R004](https://test-docs.peppol.eu/poacc/billing/3.0/2026-Q4-MR/rules/ubl-peppol/PEPPOL-EN16931-R004/).
 
-Slovenské pravidlá `SK-R-002` až `SK-R-007` v sade `2026-Q4-MR` kontrolujú prítomnosť príslušného adresného elementu podľa oficiálneho Schematronu. Prázdny, ale prítomný element preto tieto slovenské varovania nevyvolá; pravidlo Peppol `PEPPOL-EN16931-R008` samostatne hlási prázdne XML elementy.
+Slovenské pravidlá `SK-R-002` až `SK-R-007` v sade `2026-11` kontrolujú prítomnosť príslušného adresného elementu podľa oficiálneho Schematronu. Prázdny, ale prítomný element preto tieto slovenské varovania nevyvolá; pravidlo Peppol `PEPPOL-EN16931-R008` samostatne hlási prázdne XML elementy.
 
 ### Referencie pravidiel v kóde
 

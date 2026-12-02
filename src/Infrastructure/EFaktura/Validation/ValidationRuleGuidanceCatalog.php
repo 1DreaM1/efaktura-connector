@@ -31,8 +31,7 @@ final class ValidationRuleGuidanceCatalog
 
         $ruleGroup = strpos($ruleId, 'BR-') === 0 ? 'ubl-tc434' : 'ubl-peppol';
         $reference = sprintf(
-            'https://test-docs.peppol.eu/poacc/billing/3.0/%s/rules/%s/%s/',
-            ValidationResources::PEPPOL_RULES_RELEASE,
+            'https://test-docs.peppol.eu/poacc/billing/3.0/rules/%s/%s/',
             $ruleGroup,
             rawurlencode($ruleId)
         );

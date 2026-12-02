@@ -26,9 +26,9 @@ Súbor [`unit-aliases.json`](unit-aliases.json) je od oficiálneho číselníka 
 
 `CountryCodeList` v `Infrastructure\Ubl\CodeList` poskytuje krajiny ISO 3166-1 a špeciálne kódy používané Peppolom vrátane `1A` a `XI`. Zoznam je v PHP triede a jeho Peppol vydanie je v `CountryCodeList::PEPPOL_RELEASE`. `resolve()` vracia kanonický `CountryCode|null`; `name()` a `options()` slúžia na zobrazenie kódov. Pri úprave zoznamu zachovaj podporu špeciálnych Peppol kódov a uprav cielený test.
 
-## Peppol BIS Billing 3.0 — 2026-Q4-MR
+## Peppol BIS Billing 3.0 — 2026-11 (3.1.0)
 
-Súbor [`peppol-billing-3.0-2026-Q4-MR.json`](peppol-billing-3.0-2026-Q4-MR.json) obsahuje ďalšie zoznamy použité v Peppol BIS Billing 3.0. Kódy a názvy sú prevzaté z oficiálnych podstránok [zoznamov kódov vydania 2026-Q4-MR](https://test-docs.peppol.eu/poacc/billing/3.0/2026-Q4-MR/codelist/). Súbor uvádza pri každom zozname identifikátor, prípadnú zdrojovú verziu, URL a všetky publikované položky.
+Súbor [`peppol-billing-3.0-2026-11.json`](peppol-billing-3.0-2026-11.json) obsahuje ďalšie zoznamy použité v Peppol BIS Billing 3.0. Kódy a názvy sú prevzaté z oficiálnych podstránok [zoznamov kódov vydania 2026-11 (BIS 3.1.0)](https://test-docs.peppol.eu/poacc/billing/3.0/codelist/). Súbor uvádza pri každom zozname identifikátor, prípadnú zdrojovú verziu, URL a všetky publikované položky. Oproti `2026-Q4-MR` pribudli v ICD kódy `0249` až `0251` a vo VATEX 18 španielskych kódov (`VATEX-ES-*`). Číselníky EAS, ISO 4217 a UN/ECE Recommendation 20 sa v 3.1.0 nezmenili, preto zostávajú označené vydaním `2026-Q4-MR`. URL `codelist/` bez označenia vydania vždy ukazuje na najnovšie vydanie, takže zdrojový obsah overujte podľa SHA-256 v `rules-manifest.json`.
 
 | Identifikátor v `PeppolBillingCodeList` | `CodeListIdentifiers` | Zdrojový číselník | Použitie |
 | --- | --- | --- | --- |

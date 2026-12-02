@@ -102,7 +102,7 @@ class PeppolBillingCodeListTest extends TestCase
     private function expectedCodeCounts(): array
     {
         return [
-            PeppolBillingCodeList::ICD                    => 243,
+            PeppolBillingCodeList::ICD                    => 246,
             PeppolBillingCodeList::VAT_CATEGORY           => 10,
             PeppolBillingCodeList::ITEM_TYPE              => 185,
             PeppolBillingCodeList::INVOICE_TYPE           => 27,
@@ -114,7 +114,7 @@ class PeppolBillingCodeListTest extends TestCase
             PeppolBillingCodeList::CHARGE_REASON          => 178,
             PeppolBillingCodeList::MIME                   => 6,
             PeppolBillingCodeList::SEPA                   => 1,
-            PeppolBillingCodeList::VATEX                  => 88,
+            PeppolBillingCodeList::VATEX                  => 106,
         ];
     }
 }
