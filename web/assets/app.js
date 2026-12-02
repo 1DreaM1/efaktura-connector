@@ -69,7 +69,7 @@
   var inst = doc.getElementById('copy');
   if (inst) {
     var cs = doc.getElementById('cs');
-    var go = function () { copyText('composer require dream1/efaktura-connector:dev-main', function () { cs.textContent = 'skopírované ✓'; setTimeout(function () { cs.textContent = 'kopírovať'; }, 1800); }); };
+    var go = function () { copyText('composer require dream1/efaktura-connector', function () { cs.textContent = 'skopírované ✓'; setTimeout(function () { cs.textContent = 'kopírovať'; }, 1800); }); };
     inst.addEventListener('click', go);
     inst.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   }
