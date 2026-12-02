@@ -174,7 +174,7 @@
         {"path": "src/Infrastructure/Ubl/CodeList/CodeListResources.php", "constant": "PEPPOL_BILLING_CODE_LISTS_RELEASE", "value": "2026-Q4-MR"},
         {"path": "src/Infrastructure/Ubl/CodeList/CodeListResources.php", "constant": "UNECE_REC20_VERSION", "value": "UN/ECE Revision 11e; Recommendation 21 codes use the Peppol X prefix"},
         {"path": "src/Infrastructure/Ubl/CodeList/CodeListResources.php", "constant": "UNECE_REC20_RELEASE", "value": "2026-Q4-MR"},
-        {"path": "src/Domain/EFaktura/CodeList/ParticipantIdentifierSchemeCodeList.php", "constant": "VERSION", "value": "9.7"},
+        {"path": "src/Domain/EFaktura/CodeList/ParticipantIdentifierSchemeCodeList.php", "constant": "VERSION", "value": "9.8"},
         {"path": "src/Infrastructure/Ubl/CodeList/CountryCodeList.php", "constant": "PEPPOL_RELEASE", "value": "2026-Q4-MR"}
     ],
     "json_assertions": [
