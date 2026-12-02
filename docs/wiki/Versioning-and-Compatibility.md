@@ -1,8 +1,8 @@
 # Verzovanie a kompatibilita
 
-## Prvé vydanie
+## Verzovanie
 
-Prvé verejné vydanie je `0.1.0`. V sérii `0.x` môže minor vydanie obsahovať zmenu spätnej kompatibility; patch vydanie má zachovať kompatibilitu. Pred prvým vydaním neexistoval Git tag ani zverejnená kompatibilná verzia.
+Balík je vo verzii `0.x`. Minor vydanie môže obsahovať zmenu spätnej kompatibility; patch vydanie má zachovať kompatibilitu. Zoznam zmien je v `CHANGELOG.md`.
 
 ## Verejné a interné API
 
@@ -22,4 +22,4 @@ Predvolené správanie retry, circuit breakera, backpressure a execution locku j
 
 ## Kontrola pred vydaním
 
-Verejné API sa v CI porovnáva s posledným tagom pri každom PR, pushi a tagu (pri sérii `0.x` len informatívne, od `1.0` blokujúco). Pred každým tagom skontrolujte výsledok tejto kontroly. Výsledok kontroly zosúlaďte s release labelmi a so sekciou `Unreleased` v `CHANGELOG.md`.
+Verejné API sa v CI porovnáva s posledným tagom pri každom PR, pushi a tagu (pri sérii `0.x` len informatívne, od `1.0` blokujúco). Pred každým tagom skontrolujte výsledok tejto kontroly. Výsledok kontroly zosúlaďte s release labelmi.

@@ -1,7 +1,5 @@
 # Changelog
 
-## Unreleased
-
 ## 0.2.1 - 2026-12-02
 
 - Updated the bundled Peppol BIS Billing validation rules to 3.1.0 (release `2026-11`, mandatory from 2027-02-22). OpenPeppol publishes no versioned URL for this release, so the source is pinned by SHA-256. It no longer ships 17 inferred cardinality rules that only repeat 1..1 constraints of the UBL 2.1 schema (still enforced by local XSD validation), makes `DE-R-T02` fatal and removes `GR-R-001-5`. Slovak rules `SK-R-001` to `SK-R-007` are unchanged and remain warnings; the release notes say they become fatal in the May 2027 release. Local validation results can change.

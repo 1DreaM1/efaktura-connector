@@ -44,6 +44,7 @@ function layout(file, title, desc, body, active, base, customPager) {
 <meta name="description" content="${desc}">
 <title>${title} · eFaktúra Connector</title>
 <script>try{var t=localStorage.getItem('efk-theme');if(t&&t!=='auto')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="icon" type="image/svg+xml" href="${base}assets/favicon.svg">
 <link rel="stylesheet" href="${base}assets/style.css">
 </head>
 <body>
