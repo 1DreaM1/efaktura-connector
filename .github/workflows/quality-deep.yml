@@ -60,7 +60,7 @@ jobs:
 
       - name: Check coverage threshold
         env:
-          COVERAGE_MIN: '0'
+          COVERAGE_MIN: '92'
         run: php tools/check-coverage.php coverage.xml "$COVERAGE_MIN"
 
       - name: Upload coverage report
