@@ -17,4 +17,13 @@
             <directory suffix="Test.php">tests/Laravel</directory>
         </testsuite>
     </testsuites>
+    <coverage processUncoveredFiles="true">
+        <include>
+            <directory suffix=".php">src</directory>
+        </include>
+        <exclude>
+            <!-- Test doubles shipped for host applications; excluded from mutation testing as well. -->
+            <directory>src/Testing</directory>
+        </exclude>
+    </coverage>
 </phpunit>
