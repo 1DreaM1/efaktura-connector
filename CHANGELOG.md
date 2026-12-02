@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.2.1 - 2026-12-02
+
+- Updated the bundled Peppol BIS Billing validation rules to 3.1.0 (release `2026-11`, mandatory from 2027-02-22). OpenPeppol publishes no versioned URL for this release, so the source is pinned by SHA-256. It no longer ships 17 inferred cardinality rules that only repeat 1..1 constraints of the UBL 2.1 schema (still enforced by local XSD validation), makes `DE-R-T02` fatal and removes `GR-R-001-5`. Slovak rules `SK-R-001` to `SK-R-007` are unchanged and remain warnings; the release notes say they become fatal in the May 2027 release. Local validation results can change.
+- Updated the bundled Peppol Billing supplementary code lists: ICD gains `0249` to `0251` and VATEX gains 18 Spanish `VATEX-ES-*` codes. EAS, ISO 4217 and UN/ECE are unchanged.
+- Updated the Peppol participant identifier schemes to OpenPeppol eDEC 9.8, which adds `9960` (`TW:UBN`).
+- Validation rule guidance links now point to `https://test-docs.peppol.eu/poacc/billing/3.0/rules/...`, because a versioned path does not exist for 3.1.0.
+
 ## 0.2.0 - 2026-11-29
 
 - Added the opt-in `Core\Documents\Preparation\PreparationPipeline`: it runs the document load, local UBL validation, recipient Discovery and provider validation steps in ordered groups and returns one immutable `PreparationReport`; steps write into a `PreparationReportBuilder`. The sending adapters do not run it.
