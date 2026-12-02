@@ -58,6 +58,11 @@ jobs:
       - name: Run tests with coverage
         run: vendor/bin/phpunit --configuration=phpunit.xml.dist --coverage-clover=coverage.xml --coverage-text
 
+      - name: Check coverage threshold
+        env:
+          COVERAGE_MIN: '0'
+        run: php tools/check-coverage.php coverage.xml "$COVERAGE_MIN"
+
       - name: Upload coverage report
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -101,6 +106,8 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: infection-report
-          path: infection.log
+          path: |
+            infection.log
+            infection-summary.log
           if-no-files-found: ignore
           retention-days: 14

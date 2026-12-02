@@ -7,7 +7,8 @@ Maintenance scripts, run from the repository root. They are excluded from the Co
 | `php tools/check-public-api.php` | Compares Core, Domain and `@api` declarations with the reviewed baseline in `tests/Architecture/public-api.json`. Use `--update` only after reviewing an intentional public API change. |
 | `php tools/check-validation-resources.php` | Checks the validation manifest, bundled artifact hashes, inventories and version assertions. |
 | `php tools/check-upstream-rule-releases.php` | Compares the manifest with upstream releases over HTTPS and prints differences as JSON (used by the weekly workflow). |
-| `composer test:mutation` | Mutation testing with the locked Infection (`infection/infection`, `infection.json5`, covers `src/` except `Testing`). Needs a coverage driver, for example `XDEBUG_MODE=coverage` with Xdebug or PCOV; narrow a run with `-- --filter=<File.php>`. CI never runs it automatically; start it manually (`workflow_dispatch`) from `quality-deep.yml`, which uses the same locked version. |
+| `php tools/check-coverage.php <clover.xml> <minimum-percent>` | Fails when statement coverage in a Clover report is below the minimum (used by the coverage job in `quality-deep.yml`). |
+| `composer test:mutation` | Mutation testing with the locked Infection (`infection/infection`, `infection.json5`, covers `src/` except `Testing`). Needs a coverage driver, for example `XDEBUG_MODE=coverage` with Xdebug or PCOV; narrow a run with `-- --filter=<File.php>`. CI never runs it automatically; start it manually (`workflow_dispatch`) from `quality-deep.yml`, which uses the same locked version and fails below the `minMsi`/`minCoveredMsi` thresholds in `infection.json5`. |
 | `./tools/test-composer-package.ps1` | Composer archive consumer smoke check (below). |
 | `./tools/test-laravel-bridge.ps1` | Laravel 13 bridge integration checks (below). |
 | `php tools/simulate-sapi-submission-retries.php` | SAPI submission retry simulations (below). |
