@@ -11,6 +11,9 @@
         "configDir": "."
     },
     "logs": {
-        "text": "infection.log"
-    }
+        "text": "infection.log",
+        "summary": "infection-summary.log"
+    },
+    "minMsi": 80,
+    "minCoveredMsi": 80
 }
