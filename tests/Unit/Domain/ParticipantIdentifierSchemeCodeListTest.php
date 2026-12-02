@@ -10,9 +10,10 @@ class ParticipantIdentifierSchemeCodeListTest extends TestCase
 {
     public function testRecognizesRegistrableSchemesFromTheBundledOpenPeppolRelease(): void
     {
-        $this->assertSame('9.7', ParticipantIdentifierSchemeCodeList::VERSION);
+        $this->assertSame('9.8', ParticipantIdentifierSchemeCodeList::VERSION);
         $this->assertTrue(ParticipantIdentifierSchemeCodeList::isAllowedForNewDocument('0245'));
         $this->assertTrue(ParticipantIdentifierSchemeCodeList::isAllowedForNewDocument('9915'));
+        $this->assertTrue(ParticipantIdentifierSchemeCodeList::isAllowedForNewDocument('9960'));
     }
 
     /**

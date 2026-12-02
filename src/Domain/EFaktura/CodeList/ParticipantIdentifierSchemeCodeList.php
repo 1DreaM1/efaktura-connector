@@ -8,7 +8,7 @@ use DreaM1\EfakturaConnector\Support\Exceptions\InvalidInputException;
 final class ParticipantIdentifierSchemeCodeList
 {
     /** OpenPeppol eDEC Participant Identifier Schemes release. */
-    public const VERSION = '9.7';
+    public const VERSION = '9.8';
 
     /** @var string[] */
     private const ACTIVE_REGISTRABLE_SCHEMES = [
@@ -20,7 +20,7 @@ final class ParticipantIdentifierSchemeCodeList
         '9922', '9923', '9924', '9925', '9926', '9927', '9928', '9929', '9930', '9931',
         '9932', '9933', '9934', '9935', '9936', '9937', '9938', '9939', '9940', '9941',
         '9942', '9943', '9944', '9945', '9946', '9947', '9948', '9949', '9950', '9951',
-        '9952', '9953', '9957', '9959',
+        '9952', '9953', '9957', '9959', '9960',
     ];
 
     /**
