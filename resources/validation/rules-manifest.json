@@ -158,7 +158,7 @@
             "adapter": "peppol-edec-codelists",
             "source": "https://docs.peppol.eu/edelivery/codelists/",
             "endpoint": "https://docs.peppol.eu/edelivery/codelists/",
-            "current": "9.7",
+            "current": "9.8",
             "version_assertion": {"path": "src/Domain/EFaktura/CodeList/ParticipantIdentifierSchemeCodeList.php", "constant": "VERSION", "prefix": ""}
         }
     ],
