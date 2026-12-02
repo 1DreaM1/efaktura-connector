@@ -4,7 +4,7 @@ This directory contains the unmodified official UBL Schematron source for OpenPe
 
 The source was downloaded from OpenPeppol's [current Billing 3.0 artifact](https://test-docs.peppol.eu/poacc/billing/3.0/files/PEPPOL-EN16931-UBL.sch) (its first line says "2026 November release 3.1.0"). OpenPeppol publishes no versioned URL for this release, and `files/` always serves the latest one, so the source is pinned by its SHA-256: `6436303F7A2C1A4BF5EDDD5C89FB0C60E2D563CD725F2AB12B2FD5AD98680AD6`. Do not rely on the URL; verify the hash.
 
-The release is identified here as `2026-11`. The earlier `peppol-3.0.22-2026-Q4-MR/` directory (SHA-256 `907FEAE87454F181CF364DA757A4E33D7C48AD9B72EF316601B364696524B230`) stays in the repository for traceability but is no longer used.
+The release is identified here as `2026-11`. This release replaces the earlier 3.0.22 (`2026-Q4-MR`) set, whose source had SHA-256 `907FEAE87454F181CF364DA757A4E33D7C48AD9B72EF316601B364696524B230`; the removed files remain available in git history.
 
 Changes relevant to this connector, taken from the official release notes and the diff against 3.0.22:
 
