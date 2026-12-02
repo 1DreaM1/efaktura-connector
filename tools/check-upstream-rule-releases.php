@@ -120,7 +120,9 @@ $parseLatest = static function (array $source, string $body): string {
             throw new RuntimeException('Could not find a version heading in the Peppol release notes page.');
 
         case 'peppol-edec-codelists':
-            if (preg_match('/latest code list release is\s+v?([0-9]+(?:\.[0-9]+)+)\s+from\s+([0-9-]+)/i', $body, $matches)) {
+            $text = html_entity_decode(strip_tags($body), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+            if (preg_match('/latest code list release is\s+v?([0-9]+(?:\.[0-9]+)+)\s+from\s+([0-9-]+)/i', $text, $matches)) {
                 return $matches[1];
             }
 
