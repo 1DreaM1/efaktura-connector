@@ -28,9 +28,9 @@ final class CodeListResources
     /** Peppol Billing release used for the bundled EAS entries. */
     public const ELECTRONIC_ADDRESS_SCHEMES_RELEASE = '2026-Q4-MR';
     /** Complete Peppol BIS Billing code lists that do not have individual resource files. */
-    public const PEPPOL_BILLING_CODE_LISTS_FILE = 'peppol-billing-3.0-2026-Q4-MR.json';
+    public const PEPPOL_BILLING_CODE_LISTS_FILE = 'peppol-billing-3.0-2026-11.json';
     /** Peppol BIS Billing release used by the bundled supplementary code lists. */
-    public const PEPPOL_BILLING_CODE_LISTS_RELEASE = '2026-Q4-MR';
+    public const PEPPOL_BILLING_CODE_LISTS_RELEASE = '2026-11';
 
     /**
      * Returns the directory containing bundled code-list resources.
