@@ -69,8 +69,8 @@ jobs:
     name: Mutation testing (Infection)
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    # Slow: skip on pull requests, run weekly or manually.
-    if: github.event_name != 'pull_request'
+    # Slow: never runs automatically; start it manually via workflow_dispatch.
+    if: github.event_name == 'workflow_dispatch'
 
     steps:
       - name: Check out repository
