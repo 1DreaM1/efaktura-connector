@@ -39,17 +39,17 @@
             ]
         },
         {
-            "id": "peppol-billing-3.0.22-2026-Q4-MR",
+            "id": "peppol-billing-3.1.0-2026-11",
             "category": "peppol-schematron",
-            "version": "3.0.22",
-            "release": "2026-Q4-MR",
+            "version": "3.1.0",
+            "release": "2026-11",
             "published_at": "2026-11-23",
-            "effective_from": "2027-02-24",
-            "source": "https://test-docs.peppol.eu/poacc/billing/3.0/2026-Q4-MR/files/PEPPOL-EN16931-UBL.sch",
+            "effective_from": "2027-02-22",
+            "source": "https://test-docs.peppol.eu/poacc/billing/3.0/files/PEPPOL-EN16931-UBL.sch",
             "license": "EUPL 1.2; generated XSLT uses SchXslt under MIT.",
             "files": [
-                {"path": "resources/validation/peppol-3.0.22-2026-Q4-MR/PEPPOL-EN16931-UBL.sch", "sha256": "907feae87454f181cf364da757a4e33d7c48ad9b72ef316601b364696524b230"},
-                {"path": "resources/validation/peppol-3.0.22-2026-Q4-MR/PEPPOL-EN16931-UBL.xsl", "sha256": "ddacc56940bf7dc7bf111599f36129b6828cf4abb62572612a4b05cd72cc6070"}
+                {"path": "resources/validation/peppol-3.1.0-2026-11/PEPPOL-EN16931-UBL.sch", "sha256": "6436303f7a2c1a4bf5eddd5c89fb0c60e2d563cd725f2ab12b2fd5ad98680ad6"},
+                {"path": "resources/validation/peppol-3.1.0-2026-11/PEPPOL-EN16931-UBL.xsl", "sha256": "767dbacc02bd2222fe75020b2d2002083b5fb919daf6b7e88cdaa5319f9dd428"}
             ]
         },
         {
@@ -74,13 +74,13 @@
             ]
         },
         {
-            "id": "peppol-billing-codelists-2026-Q4-MR",
+            "id": "peppol-billing-codelists-2026-11",
             "category": "code-list",
-            "version": "2026-Q4-MR",
-            "source": "https://test-docs.peppol.eu/poacc/billing/3.0/2026-Q4-MR/codelist/",
+            "version": "2026-11",
+            "source": "https://test-docs.peppol.eu/poacc/billing/3.0/codelist/",
             "license": "Source terms are documented by the upstream code lists.",
             "files": [
-                {"path": "resources/code-lists/peppol-billing-3.0-2026-Q4-MR.json", "sha256": "eeef04f94edd43fc3ae4d1e3f97ab07971d9398a34ee86d0ba3ca85785848fe6"}
+                {"path": "resources/code-lists/peppol-billing-3.0-2026-11.json", "sha256": "1024803651d987f9da16c81779e622938b67b84585dc7dcfa844b102aab46a1c"}
             ]
         },
         {
@@ -142,7 +142,7 @@
             "adapter": "peppol-release-notes",
             "source": "https://test-docs.peppol.eu/poacc/billing/3.0/release-notes/",
             "endpoint": "https://test-docs.peppol.eu/poacc/billing/3.0/release-notes/",
-            "current": "3.0.22",
+            "current": "3.1.0",
             "version_assertion": {"path": "src/Infrastructure/EFaktura/Validation/ValidationResources.php", "constant": "PEPPOL_RULES_VERSION", "prefix": ""}
         },
         {
@@ -150,8 +150,8 @@
             "adapter": "sha256",
             "source": "https://test-docs.peppol.eu/poacc/billing/3.0/",
             "endpoint": "https://test-docs.peppol.eu/poacc/billing/3.0/files/PEPPOL-EN16931-UBL.sch",
-            "artifact_path": "resources/validation/peppol-3.0.22-2026-Q4-MR/PEPPOL-EN16931-UBL.sch",
-            "current": "907feae87454f181cf364da757a4e33d7c48ad9b72ef316601b364696524b230"
+            "artifact_path": "resources/validation/peppol-3.1.0-2026-11/PEPPOL-EN16931-UBL.sch",
+            "current": "6436303f7a2c1a4bf5eddd5c89fb0c60e2d563cd725f2ab12b2fd5ad98680ad6"
         },
         {
             "id": "peppol-edec-participant-schemes",
@@ -166,12 +166,12 @@
         {"path": "src/Core/Ubl/UblVersion.php", "constant": "VERSION", "value": "2.1"},
         {"path": "src/Infrastructure/EFaktura/Validation/ValidationResources.php", "constant": "SAXON_VERSION", "value": "12.10"},
         {"path": "src/Infrastructure/EFaktura/Validation/ValidationResources.php", "constant": "CEN_RULES_VERSION", "value": "1.3.17"},
-        {"path": "src/Infrastructure/EFaktura/Validation/ValidationResources.php", "constant": "PEPPOL_RULES_VERSION", "value": "3.0.22"},
-        {"path": "src/Infrastructure/EFaktura/Validation/ValidationResources.php", "constant": "PEPPOL_RULES_RELEASE", "value": "2026-Q4-MR"},
+        {"path": "src/Infrastructure/EFaktura/Validation/ValidationResources.php", "constant": "PEPPOL_RULES_VERSION", "value": "3.1.0"},
+        {"path": "src/Infrastructure/EFaktura/Validation/ValidationResources.php", "constant": "PEPPOL_RULES_RELEASE", "value": "2026-11"},
         {"path": "src/Infrastructure/Ubl/CodeList/CodeListResources.php", "constant": "ISO_4217_CURRENCIES_VERSION", "value": "2018-01-01"},
         {"path": "src/Infrastructure/Ubl/CodeList/CodeListResources.php", "constant": "ISO_4217_CURRENCIES_RELEASE", "value": "2026-Q4-MR"},
         {"path": "src/Infrastructure/Ubl/CodeList/CodeListResources.php", "constant": "ELECTRONIC_ADDRESS_SCHEMES_RELEASE", "value": "2026-Q4-MR"},
-        {"path": "src/Infrastructure/Ubl/CodeList/CodeListResources.php", "constant": "PEPPOL_BILLING_CODE_LISTS_RELEASE", "value": "2026-Q4-MR"},
+        {"path": "src/Infrastructure/Ubl/CodeList/CodeListResources.php", "constant": "PEPPOL_BILLING_CODE_LISTS_RELEASE", "value": "2026-11"},
         {"path": "src/Infrastructure/Ubl/CodeList/CodeListResources.php", "constant": "UNECE_REC20_VERSION", "value": "UN/ECE Revision 11e; Recommendation 21 codes use the Peppol X prefix"},
         {"path": "src/Infrastructure/Ubl/CodeList/CodeListResources.php", "constant": "UNECE_REC20_RELEASE", "value": "2026-Q4-MR"},
         {"path": "src/Domain/EFaktura/CodeList/ParticipantIdentifierSchemeCodeList.php", "constant": "VERSION", "value": "9.8"},
@@ -180,7 +180,7 @@
     "json_assertions": [
         {"path": "resources/code-lists/iso-4217-currencies.json", "fields": {"version": "2018-01-01", "peppol_release": "2026-Q4-MR"}},
         {"path": "resources/code-lists/electronic-address-schemes.json", "fields": {"version": "2026-Q4-MR"}},
-        {"path": "resources/code-lists/peppol-billing-3.0-2026-Q4-MR.json", "fields": {"peppol_release": "2026-Q4-MR"}},
+        {"path": "resources/code-lists/peppol-billing-3.0-2026-11.json", "fields": {"peppol_release": "2026-11"}},
         {"path": "resources/code-lists/unece-rec20-names.json", "fields": {"version": "UN/ECE Revision 11e; Recommendation 21 codes use the Peppol X prefix", "peppol_release": "2026-Q4-MR"}}
     ],
     "implementations": [
@@ -248,7 +248,7 @@
     "managed_directories": [
         {"path": "resources/validation/ubl-2.1/xsd", "extensions": ["xsd"]},
         {"path": "resources/validation/cen-1.3.17", "extensions": ["sch", "xsl"]},
-        {"path": "resources/validation/peppol-3.0.22-2026-Q4-MR", "extensions": ["sch", "xsl"]},
+        {"path": "resources/validation/peppol-3.1.0-2026-11", "extensions": ["sch", "xsl"]},
         {"path": "resources/code-lists", "extensions": ["json"]}
     ]
 }

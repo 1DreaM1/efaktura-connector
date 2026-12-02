@@ -16,7 +16,7 @@ final class PeppolSlovakBillingValidationStage implements UblValidationStageInte
     /** Stable identifier reported for the Slovak-specific validation stage. */
     public const ID = 'peppol_slovak_country_rules';
     /** Version identifier for the bundled Slovak-specific validation rules. */
-    public const RULES_VERSION = '2026-Q4-MR';
+    public const RULES_VERSION = '2026-11';
 
     private PeppolSlovakBillingRules $rules;
 

@@ -88,7 +88,7 @@ class UblSchematronReportParserTest extends TestCase
 
         $this->assertNotNull($issue->guidance());
         $this->assertSame(
-            'https://test-docs.peppol.eu/poacc/billing/3.0/2026-Q4-MR/rules/ubl-tc434/BR-02/',
+            'https://test-docs.peppol.eu/poacc/billing/3.0/rules/ubl-tc434/BR-02/',
             $issue->guidance()->referenceUrl()
         );
         $this->assertSame(
