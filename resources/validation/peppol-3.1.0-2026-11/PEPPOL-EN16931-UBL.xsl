@@ -21,7 +21,7 @@
             <schxslt.compile.typed-variables xmlns="https://doi.org/10.5281/zenodo.1495494#">true</schxslt.compile.typed-variables>
          </dct:Agent>
       </dct:creator>
-      <dct:created>2026-11-23T10:07:11.4852773+01:00</dct:created>
+      <dct:created>2026-12-02T11:04:25.9916114+01:00</dct:created>
    </rdf:Description>
    <xsl:output indent="yes"/>
    <function xmlns="http://www.w3.org/1999/XSL/Transform"
@@ -67,8 +67,7 @@
              name="u:checkCodiceIPA"
              as="xs:boolean">
       <param name="arg" as="xs:string?"/>
-      <variable name="allowed-characters">
-      ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789</variable>
+      <variable name="allowed-characters">ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789</variable>
       <sequence select="if ( (string-length(translate($arg, $allowed-characters, '')) = 0) and (string-length($arg) = 6) ) then true() else false()"/>
    </function>
    <function xmlns="http://www.w3.org/1999/XSL/Transform"
@@ -193,9 +192,9 @@
    <xsl:param name="profile"
               select="        if (normalize-space(/*/cbc:ProfileID) = (         'urn:fdc:peppol.eu:2017:poacc:billing:01:1.0',         'urn:peppol:france:billing:regulated',         'urn:peppol:france:billing:non-regulated'        ))        then '01'        else if (normalize-space(/*/cbc:ProfileID) = 'urn:peppol:bis:billing_with_response')        then '02'        else 'Unknown'      "/>
    <xsl:param name="supplierCountry"
-              select="       if (/*/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/cbc:ID = 'VAT']/substring(cbc:CompanyID, 1, 2)) then         upper-case(normalize-space(/*/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/cbc:ID = 'VAT']/substring(cbc:CompanyID, 1, 2)))       else         if (/*/cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/cbc:ID = 'VAT']/substring(cbc:CompanyID, 1, 2)) then           upper-case(normalize-space(/*/cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/cbc:ID = 'VAT']/substring(cbc:CompanyID, 1, 2)))         else           if (/*/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode) then             upper-case(normalize-space(/*/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode))           else             'XX'"/>
+              select="       if ((/*/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/cbc:ID = 'VAT']/substring(cbc:CompanyID, 1, 2))[1]) then         upper-case(normalize-space((/*/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/cbc:ID = 'VAT']/substring(cbc:CompanyID, 1, 2))[1]))       else         if ((/*/cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/cbc:ID = 'VAT']/substring(cbc:CompanyID, 1, 2))[1]) then           upper-case(normalize-space((/*/cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/cbc:ID = 'VAT']/substring(cbc:CompanyID, 1, 2))[1]))         else           if (/*/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode) then             upper-case(normalize-space(/*/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode))           else             'XX'"/>
    <xsl:param name="customerCountry"
-              select="   if (/*/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/cbc:ID = 'VAT']/substring(cbc:CompanyID, 1, 2)) then   upper-case(normalize-space(/*/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/cbc:ID = 'VAT']/substring(cbc:CompanyID, 1, 2)))   else   if (/*/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode) then   upper-case(normalize-space(/*/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode))   else   'XX'"/>
+              select="   if ((/*/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/cbc:ID = 'VAT']/substring(cbc:CompanyID, 1, 2))[1]) then   upper-case(normalize-space((/*/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/cbc:ID = 'VAT']/substring(cbc:CompanyID, 1, 2))[1]))   else   if (/*/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode) then   upper-case(normalize-space(/*/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode))   else   'XX'"/>
    <xsl:param name="supplierCountryIsDE"
               select="(upper-case(normalize-space(/*/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode)) = 'DE')"/>
    <xsl:param name="customerCountryIsDE"
@@ -289,7 +288,7 @@
                               <schxslt.compile.typed-variables xmlns="https://doi.org/10.5281/zenodo.1495494#">true</schxslt.compile.typed-variables>
                            </dct:Agent>
                         </dct:creator>
-                        <dct:created>2026-11-23T10:07:11.4852773+01:00</dct:created>
+                        <dct:created>2026-12-02T11:04:25.9916114+01:00</dct:created>
                      </rdf:Description>
                   </dct:source>
                </svrl:metadata>
@@ -504,7 +503,7 @@
       </schxslt:document>
    </xsl:template>
    <xsl:template match="//*[not(*) and not(normalize-space())]"
-                 priority="204"
+                 priority="196"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -553,7 +552,7 @@
          </xsl:otherwise>
       </xsl:choose>
    </xsl:template>
-   <xsl:template match="ubl-creditnote:CreditNote" priority="203" mode="d12e269">
+   <xsl:template match="ubl-creditnote:CreditNote" priority="195" mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
          <xsl:when test="$schxslt:patterns-matched[. = 'd12e281']">
@@ -601,7 +600,7 @@
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote | ubl-invoice:Invoice"
-                 priority="202"
+                 priority="194"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -721,7 +720,7 @@
          </xsl:otherwise>
       </xsl:choose>
    </xsl:template>
-   <xsl:template match="cbc:TaxCurrencyCode" priority="201" mode="d12e269">
+   <xsl:template match="cbc:TaxCurrencyCode" priority="193" mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
          <xsl:when test="$schxslt:patterns-matched[. = 'd12e290']">
@@ -770,7 +769,7 @@
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:AccountingCustomerParty/cac:Party"
-                 priority="200"
+                 priority="192"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -820,7 +819,7 @@
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:AccountingSupplierParty/cac:Party"
-                 priority="199"
+                 priority="191"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -870,7 +869,7 @@
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:AllowanceCharge[cbc:MultiplierFactorNumeric and not(cbc:BaseAmount)] | ubl-invoice:Invoice/cac:InvoiceLine/cac:AllowanceCharge[cbc:MultiplierFactorNumeric and not(cbc:BaseAmount)] | ubl-creditnote:CreditNote/cac:AllowanceCharge[cbc:MultiplierFactorNumeric and not(cbc:BaseAmount)] | ubl-creditnote:CreditNote/cac:CreditNoteLine/cac:AllowanceCharge[cbc:MultiplierFactorNumeric and not(cbc:BaseAmount)]"
-                 priority="198"
+                 priority="190"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -920,7 +919,7 @@
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:AllowanceCharge[not(cbc:MultiplierFactorNumeric) and cbc:BaseAmount] | ubl-invoice:Invoice/cac:InvoiceLine/cac:AllowanceCharge[not(cbc:MultiplierFactorNumeric) and cbc:BaseAmount] | ubl-creditnote:CreditNote/cac:AllowanceCharge[not(cbc:MultiplierFactorNumeric) and cbc:BaseAmount] | ubl-creditnote:CreditNote/cac:CreditNoteLine/cac:AllowanceCharge[not(cbc:MultiplierFactorNumeric) and cbc:BaseAmount]"
-                 priority="197"
+                 priority="189"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -970,7 +969,7 @@
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:AllowanceCharge | ubl-invoice:Invoice/cac:InvoiceLine/cac:AllowanceCharge | ubl-creditnote:CreditNote/cac:AllowanceCharge | ubl-creditnote:CreditNote/cac:CreditNoteLine/cac:AllowanceCharge"
-                 priority="196"
+                 priority="188"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -1030,7 +1029,7 @@
       </xsl:choose>
    </xsl:template>
    <xsl:template match="         cac:PaymentMeans[some $code in tokenize('49 59', '\s')           satisfies normalize-space(cbc:PaymentMeansCode) = $code]"
-                 priority="195"
+                 priority="187"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -1080,7 +1079,7 @@
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cbc:Amount | cbc:BaseAmount | cbc:PriceAmount | cac:TaxTotal[cac:TaxSubtotal]/cbc:TaxAmount | cac:TaxSubtotal/cbc:TaxAmount | cbc:TaxableAmount | cbc:LineExtensionAmount | cbc:TaxExclusiveAmount | cbc:TaxInclusiveAmount | cbc:AllowanceTotalAmount | cbc:ChargeTotalAmount | cbc:PrepaidAmount | cbc:PayableRoundingAmount | cbc:PayableAmount"
-                 priority="194"
+                 priority="186"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -1131,7 +1130,7 @@
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice[cac:InvoicePeriod/cbc:StartDate]/cac:InvoiceLine/cac:InvoicePeriod/cbc:StartDate | ubl-creditnote:CreditNote[cac:InvoicePeriod/cbc:StartDate]/cac:CreditNoteLine/cac:InvoicePeriod/cbc:StartDate"
-                 priority="193"
+                 priority="185"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -1181,7 +1180,7 @@
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice[cac:InvoicePeriod/cbc:EndDate]/cac:InvoiceLine/cac:InvoicePeriod/cbc:EndDate | ubl-creditnote:CreditNote[cac:InvoicePeriod/cbc:EndDate]/cac:CreditNoteLine/cac:InvoicePeriod/cbc:EndDate"
-                 priority="192"
+                 priority="184"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -1231,7 +1230,7 @@
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:InvoiceLine | cac:CreditNoteLine"
-                 priority="191"
+                 priority="183"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:variable name="lineExtensionAmount"
@@ -1322,7 +1321,7 @@
          </xsl:otherwise>
       </xsl:choose>
    </xsl:template>
-   <xsl:template match="cac:Price/cac:AllowanceCharge" priority="190" mode="d12e269">
+   <xsl:template match="cac:Price/cac:AllowanceCharge" priority="182" mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
          <xsl:when test="$schxslt:patterns-matched[. = 'd12e290']">
@@ -1381,7 +1380,7 @@
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:Price/cbc:BaseQuantity[@unitCode]"
-                 priority="189"
+                 priority="181"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:variable name="hasQuantity"
@@ -1435,7 +1434,7 @@
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cbc:EndpointID[@schemeID = '0088'] | cac:PartyIdentification/cbc:ID[@schemeID = '0088'] | cbc:CompanyID[@schemeID = '0088']"
-                 priority="188"
+                 priority="180"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -1472,7 +1471,7 @@
                                       id="PEPPOL-COMMON-R040">
                      <xsl:attribute name="test">matches(normalize-space(), '^[0-9]{13}$') and u:gln(normalize-space())</xsl:attribute>
                      <svrl:text>[PEPPOL-COMMON-R040]-GLN13
-        must have a valid format according to GS1 rules.</svrl:text>
+        MUST have a valid format according to GS1 rules.</svrl:text>
                   </svrl:failed-assert>
                </xsl:if>
             </schxslt:rule>
@@ -1485,7 +1484,7 @@
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cbc:EndpointID[@schemeID = '0192'] | cac:PartyIdentification/cbc:ID[@schemeID = '0192'] | cbc:CompanyID[@schemeID = '0192']"
-                 priority="187"
+                 priority="179"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -1535,7 +1534,7 @@
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cbc:EndpointID[@schemeID = '0184'] | cac:PartyIdentification/cbc:ID[@schemeID = '0184'] | cbc:CompanyID[@schemeID = '0184']"
-                 priority="186"
+                 priority="178"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -1585,7 +1584,7 @@
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cbc:EndpointID[@schemeID = '0096'] | cac:PartyIdentification/cbc:ID[@schemeID = '0096'] | cbc:CompanyID[@schemeID = '0096']"
-                 priority="185"
+                 priority="177"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -1635,7 +1634,7 @@
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cbc:EndpointID[@schemeID = '0198'] | cac:PartyIdentification/cbc:ID[@schemeID = '0198'] | cbc:CompanyID[@schemeID = '0198']"
-                 priority="184"
+                 priority="176"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -1685,7 +1684,7 @@
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cbc:EndpointID[@schemeID = '0208'] | cac:PartyIdentification/cbc:ID[@schemeID = '0208'] | cbc:CompanyID[@schemeID = '0208']"
-                 priority="183"
+                 priority="175"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -1734,16 +1733,16 @@
          </xsl:otherwise>
       </xsl:choose>
    </xsl:template>
-   <xsl:template match="cac:PartyTaxScheme                    [normalize-space(cac:TaxScheme/cbc:ID) = 'VAT']                    /cbc:CompanyID                    [starts-with(normalize-space(.), 'BE')]"
-                 priority="182"
+   <xsl:template match="cac:PartyTaxScheme                    [normalize-space(cac:TaxScheme/cbc:ID) = 'VAT']                    /cbc:CompanyID                    [starts-with(upper-case(normalize-space(.)), 'BE')]"
+                 priority="174"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
          <xsl:when test="$schxslt:patterns-matched[. = 'd12e290']">
             <schxslt:rule pattern="d12e290">
-               <xsl:comment xmlns:svrl="http://purl.oclc.org/dsdl/svrl">WARNING: Rule for context "cac:PartyTaxScheme [normalize-space(cac:TaxScheme/cbc:ID) = 'VAT'] /cbc:CompanyID [starts-with(normalize-space(.), 'BE')]" shadowed by preceding rule</xsl:comment>
+               <xsl:comment xmlns:svrl="http://purl.oclc.org/dsdl/svrl">WARNING: Rule for context "cac:PartyTaxScheme [normalize-space(cac:TaxScheme/cbc:ID) = 'VAT'] /cbc:CompanyID [starts-with(upper-case(normalize-space(.)), 'BE')]" shadowed by preceding rule</xsl:comment>
                <svrl:suppressed-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl">
-                  <xsl:attribute name="context">cac:PartyTaxScheme                    [normalize-space(cac:TaxScheme/cbc:ID) = 'VAT']                    /cbc:CompanyID                    [starts-with(normalize-space(.), 'BE')]</xsl:attribute>
+                  <xsl:attribute name="context">cac:PartyTaxScheme                    [normalize-space(cac:TaxScheme/cbc:ID) = 'VAT']                    /cbc:CompanyID                    [starts-with(upper-case(normalize-space(.)), 'BE')]</xsl:attribute>
                   <xsl:variable name="documentUri" as="xs:anyURI?" select="document-uri()"/>
                   <xsl:if test="exists($documentUri)">
                      <xsl:attribute name="document" select="$documentUri"/>
@@ -1759,7 +1758,7 @@
          <xsl:otherwise>
             <schxslt:rule pattern="d12e290">
                <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl">
-                  <xsl:attribute name="context">cac:PartyTaxScheme                    [normalize-space(cac:TaxScheme/cbc:ID) = 'VAT']                    /cbc:CompanyID                    [starts-with(normalize-space(.), 'BE')]</xsl:attribute>
+                  <xsl:attribute name="context">cac:PartyTaxScheme                    [normalize-space(cac:TaxScheme/cbc:ID) = 'VAT']                    /cbc:CompanyID                    [starts-with(upper-case(normalize-space(.)), 'BE')]</xsl:attribute>
                   <xsl:variable name="documentUri" as="xs:anyURI?" select="document-uri()"/>
                   <xsl:if test="exists($documentUri)">
                      <xsl:attribute name="document" select="$documentUri"/>
@@ -1787,7 +1786,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cbc:EndpointID[@schemeID = '0201'] | cac:PartyIdentification/cbc:ID[@schemeID = '0201'] | cbc:CompanyID[@schemeID = '0201']"
-                 priority="181"
+                 priority="173"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -1837,7 +1836,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cbc:EndpointID[@schemeID = '0210'] | cac:PartyIdentification/cbc:ID[@schemeID = '0210'] | cbc:CompanyID[@schemeID = '0210']"
-                 priority="180"
+                 priority="172"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -1887,7 +1886,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cbc:EndpointID[@schemeID = '9907']"
-                 priority="179"
+                 priority="171"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -1937,7 +1936,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cbc:EndpointID[@schemeID = '0211'] | cac:PartyIdentification/cbc:ID[@schemeID = '0211'] | cbc:CompanyID[@schemeID = '0211']"
-                 priority="178"
+                 priority="170"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -1987,7 +1986,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cbc:EndpointID[@schemeID = '0007'] | cac:PartyIdentification/cbc:ID[@schemeID = '0007'] | cbc:CompanyID[@schemeID = '0007']"
-                 priority="177"
+                 priority="169"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -2036,7 +2035,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cbc:EndpointID[@schemeID = '0151'] | cac:PartyIdentification/cbc:ID[@schemeID = '0151'] | cbc:CompanyID[@schemeID = '0151']"
-                 priority="176"
+                 priority="168"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -2085,7 +2084,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cbc:EndpointID[@schemeID = '0106'] | cac:PartyIdentification/cbc:ID[@schemeID = '0106'] | cbc:CompanyID[@schemeID = '0106']"
-                 priority="175"
+                 priority="167"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -2134,7 +2133,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cbc:EndpointID[@schemeID = '0190'] | cac:PartyIdentification/cbc:ID[@schemeID = '0190'] | cbc:CompanyID[@schemeID = '0190']"
-                 priority="174"
+                 priority="166"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -2183,7 +2182,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cbc:EndpointID[@schemeID = '9944'] | cac:PartyIdentification/cbc:ID[@schemeID = '9944'] | cbc:CompanyID[@schemeID = '9944']"
-                 priority="173"
+                 priority="165"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -2232,7 +2231,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:PartyTaxScheme                    [normalize-space(cac:TaxScheme/cbc:ID) = 'VAT']                    /cbc:CompanyID                    [starts-with(normalize-space(.), 'NL')]"
-                 priority="172"
+                 priority="164"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -2281,7 +2280,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cbc:EndpointID[@schemeID = '0217'] | cac:PartyIdentification/cbc:ID[@schemeID = '0217'] | cbc:CompanyID[@schemeID = '0217']"
-                 priority="171"
+                 priority="163"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -2330,7 +2329,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:PartyTaxScheme                    [normalize-space(cac:TaxScheme/cbc:ID) = 'VAT']                    /cbc:CompanyID                    [starts-with(upper-case(normalize-space(.)), 'LU')]"
-                 priority="170"
+                 priority="162"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -2381,7 +2380,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cbc:EndpointID[@schemeID = '0240'] | cac:PartyIdentification/cbc:ID[@schemeID = '0240'] | cbc:CompanyID[@schemeID = '0240']"
-                 priority="169"
+                 priority="161"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -2430,7 +2429,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:AccountingSupplierParty/cac:Party/cac:PostalAddress[$supplierPostalCountryIsSK and $customerPostalCountryIsSK]"
-                 priority="168"
+                 priority="160"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -2500,7 +2499,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:AccountingCustomerParty/cac:Party/cac:PostalAddress[$supplierPostalCountryIsSK and $customerPostalCountryIsSK]"
-                 priority="167"
+                 priority="159"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -2570,7 +2569,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:AccountingSupplierParty/cac:Party[$supplierCountry = 'NO']"
-                 priority="166"
+                 priority="158"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -2633,7 +2632,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote[$DKSupplierCountry = 'DK'] | ubl-invoice:Invoice[$DKSupplierCountry = 'DK']"
-                 priority="165"
+                 priority="157"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -2702,7 +2701,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote[$DKSupplierCountry = 'DK' and $DKCustomerCountry = 'DK']/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification | ubl-creditnote:CreditNote[$DKSupplierCountry = 'DK' and $DKCustomerCountry = 'DK']/cac:AccountingCustomerParty/cac:Party/cac:PartyIdentification | ubl-invoice:Invoice[$DKSupplierCountry = 'DK' and $DKCustomerCountry = 'DK']/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification | ubl-invoice:Invoice[$DKSupplierCountry = 'DK' and $DKCustomerCountry = 'DK']/cac:AccountingCustomerParty/cac:Party/cac:PartyIdentification"
-                 priority="164"
+                 priority="156"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -2752,7 +2751,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice[$DKSupplierCountry = 'DK' and $DKCustomerCountry = 'DK']/cac:PaymentMeans"
-                 priority="163"
+                 priority="155"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -2866,7 +2865,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote[$DKSupplierCountry = 'DK' and $DKCustomerCountry = 'DK']/cac:AccountingCustomerParty/cac:Party | ubl-invoice:Invoice[$DKSupplierCountry = 'DK' and $DKCustomerCountry = 'DK']/cac:AccountingCustomerParty/cac:Party"
-                 priority="162"
+                 priority="154"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -2916,7 +2915,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote[$DKSupplierCountry = 'DK' and $DKCustomerCountry = 'DK']/cac:CreditNoteLine | ubl-invoice:Invoice[$DKSupplierCountry = 'DK' and $DKCustomerCountry = 'DK']/cac:InvoiceLine"
-                 priority="161"
+                 priority="153"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -2953,7 +2952,7 @@ correct format.
                                       id="DK-R-003">
                      <xsl:attribute name="test">not((cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode/@listID = 'TST')       and not((cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode/@listVersionID = '19.05.01')           or (cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode/@listVersionID = '19.0501')                                or (cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode/@listVersionID = '26.08.01')                                or (cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode/@listVersionID = '26.0801')           )       )</xsl:attribute>
                      <svrl:text>[DK-R-003]-If ItemClassification is provided from Danish suppliers, UNSPSC
-        version 19.05.01 or 26.08.01 SHOULD be used.</svrl:text>
+        version 19.05.01 or 26.08.01 MUST be used.</svrl:text>
                   </svrl:failed-assert>
                </xsl:if>
             </schxslt:rule>
@@ -2966,7 +2965,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:AllowanceCharge[$DKSupplierCountry = 'DK' and $DKCustomerCountry = 'DK']"
-                 priority="160"
+                 priority="152"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -3018,7 +3017,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:AccountingSupplierParty/cac:Party[$supplierCountry = 'IT']/cac:PartyTaxScheme[normalize-space(cac:TaxScheme/cbc:ID) != 'VAT']"
-                 priority="159"
+                 priority="151"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -3069,7 +3068,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:AccountingSupplierParty/cac:Party[$supplierCountry = 'IT']"
-                 priority="158"
+                 priority="150"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -3142,7 +3141,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="//cac:AccountingSupplierParty/cac:Party[cac:PostalAddress/cac:Country/cbc:IdentificationCode = 'SE' and cac:PartyTaxScheme[cac:TaxScheme/cbc:ID = 'VAT']/substring(cbc:CompanyID, 1, 2) = 'SE']"
-                 priority="157"
+                 priority="149"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -3202,7 +3201,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="//cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity[../cac:PostalAddress/cac:Country/cbc:IdentificationCode = 'SE' and cbc:CompanyID]"
-                 priority="156"
+                 priority="148"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -3272,7 +3271,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="//cac:AccountingSupplierParty/cac:Party[cac:PostalAddress/cac:Country/cbc:IdentificationCode = 'SE' and exists(cac:PartyLegalEntity/cbc:CompanyID)]/cac:PartyTaxScheme[normalize-space(upper-case(cac:TaxScheme/cbc:ID)) != 'VAT']/cbc:CompanyID"
-                 priority="155"
+                 priority="147"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -3322,7 +3321,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="//cac:TaxCategory[//cac:AccountingSupplierParty/cac:Party[cac:PostalAddress/cac:Country/cbc:IdentificationCode = 'SE' and cac:PartyTaxScheme[cac:TaxScheme/cbc:ID = 'VAT']/substring(cbc:CompanyID, 1, 2) = 'SE'] and //cac:AccountingCustomerParty/cac:Party[cac:PostalAddress/cac:Country/cbc:IdentificationCode = 'SE'] and cbc:ID = 'S'] | //cac:ClassifiedTaxCategory[//cac:AccountingSupplierParty/cac:Party[cac:PostalAddress/cac:Country/cbc:IdentificationCode = 'SE' and cac:PartyTaxScheme[cac:TaxScheme/cbc:ID = 'VAT']/substring(cbc:CompanyID, 1, 2) = 'SE'] and //cac:AccountingCustomerParty/cac:Party[cac:PostalAddress/cac:Country/cbc:IdentificationCode = 'SE'] and cbc:ID = 'S']"
-                 priority="154"
+                 priority="146"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -3372,7 +3371,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="//cac:PaymentMeans[//cac:AccountingSupplierParty/cac:Party[cac:PostalAddress/cac:Country/cbc:IdentificationCode = 'SE'] and normalize-space(cbc:PaymentMeansCode) = '30' and normalize-space(cac:PayeeFinancialAccount/cac:FinancialInstitutionBranch/cbc:ID) = 'SE:PLUSGIRO']/cac:PayeeFinancialAccount/cbc:ID"
-                 priority="153"
+                 priority="145"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -3409,7 +3408,7 @@ correct format.
                                       id="SE-R-007">
                      <xsl:attribute name="test">string(number(normalize-space(.))) != 'NaN'</xsl:attribute>
                      <svrl:text>[SE-R-007]-For
-        Swedish suppliers using Plusgiro, the Account ID must be numeric </svrl:text>
+        Swedish suppliers using Plusgiro, the Account ID SHOULD be numeric </svrl:text>
                   </svrl:failed-assert>
                </xsl:if>
                <xsl:if test="not(string-length(normalize-space(.)) &gt;= 2 and string-length(normalize-space(.)) &lt;= 8)">
@@ -3418,7 +3417,7 @@ correct format.
                                       flag="warning"
                                       id="SE-R-010">
                      <xsl:attribute name="test">string-length(normalize-space(.)) &gt;= 2 and string-length(normalize-space(.)) &lt;= 8</xsl:attribute>
-                     <svrl:text>[SE-R-010]-For Swedish suppliers using Plusgiro, the Account ID must have 2-8
+                     <svrl:text>[SE-R-010]-For Swedish suppliers using Plusgiro, the Account ID SHOULD have 2-8
         characters</svrl:text>
                   </svrl:failed-assert>
                </xsl:if>
@@ -3432,7 +3431,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="//cac:PaymentMeans[//cac:AccountingSupplierParty/cac:Party[cac:PostalAddress/cac:Country/cbc:IdentificationCode = 'SE'] and normalize-space(cbc:PaymentMeansCode) = '30' and normalize-space(cac:PayeeFinancialAccount/cac:FinancialInstitutionBranch/cbc:ID) = 'SE:BANKGIRO']/cac:PayeeFinancialAccount/cbc:ID"
-                 priority="152"
+                 priority="144"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -3469,7 +3468,7 @@ correct format.
                                       id="SE-R-008">
                      <xsl:attribute name="test">string(number(normalize-space(.))) != 'NaN'</xsl:attribute>
                      <svrl:text>[SE-R-008]-For
-        Swedish suppliers using Bankgiro, the Account ID must be numeric </svrl:text>
+        Swedish suppliers using Bankgiro, the Account ID SHOULD be numeric </svrl:text>
                   </svrl:failed-assert>
                </xsl:if>
                <xsl:if test="not(string-length(normalize-space(.)) = 7 or string-length(normalize-space(.)) = 8)">
@@ -3478,7 +3477,7 @@ correct format.
                                       flag="warning"
                                       id="SE-R-009">
                      <xsl:attribute name="test">string-length(normalize-space(.)) = 7 or string-length(normalize-space(.)) = 8</xsl:attribute>
-                     <svrl:text>[SE-R-009]-For Swedish suppliers using Bankgiro, the Account ID must have 7-8
+                     <svrl:text>[SE-R-009]-For Swedish suppliers using Bankgiro, the Account ID SHOULD have 7-8
         characters</svrl:text>
                   </svrl:failed-assert>
                </xsl:if>
@@ -3492,7 +3491,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="//cac:PaymentMeans[//cac:AccountingSupplierParty/cac:Party[cac:PostalAddress/cac:Country/cbc:IdentificationCode = 'SE'] and (cbc:PaymentMeansCode = normalize-space('50') or cbc:PaymentMeansCode = normalize-space('56'))]"
-                 priority="151"
+                 priority="143"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -3543,7 +3542,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="//cac:PaymentMeans[//cac:AccountingSupplierParty/cac:Party[cac:PostalAddress/cac:Country/cbc:IdentificationCode = 'SE']  and //cac:AccountingCustomerParty/cac:Party[cac:PostalAddress/cac:Country/cbc:IdentificationCode = 'SE'] and (cbc:PaymentMeansCode = normalize-space('31'))]"
-                 priority="150"
+                 priority="142"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -3594,7 +3593,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="/ubl-invoice:Invoice/cbc:ID[$isGreekSender] | /ubl-creditnote:CreditNote/cbc:ID[$isGreekSender]"
-                 priority="149"
+                 priority="141"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:variable name="IdSegments" select="tokenize(.,'\|')"/>
@@ -3633,7 +3632,7 @@ correct format.
                                       id="GR-R-001-1">
                      <xsl:attribute name="test">count($IdSegments) = 6</xsl:attribute>
                      <svrl:text>[GR-R-001-1]- When the
-        Supplier is Greek, the Invoice Id SHOULD consist of 6 segments</svrl:text>
+        Supplier is Greek, the Invoice Id MUST consist of 6 segments</svrl:text>
                   </svrl:failed-assert>
                </xsl:if>
                <xsl:if test="not(string-length(normalize-space($IdSegments[1])) = 9                                  and u:TinVerification($IdSegments[1])                                  and ($IdSegments[1] = /*/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/cbc:ID = 'VAT']/substring(cbc:CompanyID, 3, 9)                                  or $IdSegments[1] = /*/cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/cbc:ID = 'VAT']/substring(cbc:CompanyID, 3, 9) ))">
@@ -3692,7 +3691,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:AccountingSupplierParty[$isGreekSender]/cac:Party"
-                 priority="148"
+                 priority="140"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -3739,7 +3738,7 @@ correct format.
                                       flag="warning"
                                       id="GR-S-011">
                      <xsl:attribute name="test">count(cac:PartyTaxScheme[normalize-space(cac:TaxScheme/cbc:ID) = 'VAT']/cbc:CompanyID)=1 and                             substring(cac:PartyTaxScheme[normalize-space(cac:TaxScheme/cbc:ID) = 'VAT']/cbc:CompanyID,1,2) = 'EL' and                             u:TinVerification(substring(cac:PartyTaxScheme[normalize-space(cac:TaxScheme/cbc:ID) = 'VAT']/cbc:CompanyID,3))</xsl:attribute>
-                     <svrl:text>[GR-S-011]-Greek suppliers must provide their Seller Tax Registration Number,
+                     <svrl:text>[GR-S-011]-Greek suppliers SHOULD provide their Seller Tax Registration Number,
         prefixed by the country code</svrl:text>
                   </svrl:failed-assert>
                </xsl:if>
@@ -3753,7 +3752,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:AccountingSupplierParty[$isGreekSender]/cac:Party/cac:PartyTaxScheme[normalize-space(cac:TaxScheme/cbc:ID) = 'VAT']/cbc:CompanyID"
-                 priority="147"
+                 priority="139"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -3803,7 +3802,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="/ubl-invoice:Invoice[$isGreekSender and ( /*/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode = 'GR')] | /ubl-creditnote:CreditNote[$isGreekSender and ( /*/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode = 'GR')]"
-                 priority="146"
+                 priority="138"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -3858,7 +3857,7 @@ correct format.
                                       flag="fatal"
                                       id="GR-R-008-2">
                      <xsl:attribute name="test">(count(cac:AdditionalDocumentReference[cbc:DocumentDescription = '##INVOICE|URL##']) = 0 ) or (count(cac:AdditionalDocumentReference[cbc:DocumentDescription = '##INVOICE|URL##']) = 1 )</xsl:attribute>
-                     <svrl:text>[GR-R-008-2]-When Supplier is Greek, there SHOULD be no more than one invoice
+                     <svrl:text>[GR-R-008-2]-When Supplier is Greek, there MUST be no more than one invoice
         url</svrl:text>
                   </svrl:failed-assert>
                </xsl:if>
@@ -3872,7 +3871,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:AdditionalDocumentReference[$isGreekSender and ( /*/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode = 'GR') and cbc:DocumentDescription = '##M.AR.K##']/cbc:ID"
-                 priority="145"
+                 priority="137"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -3922,7 +3921,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:AdditionalDocumentReference[$isGreekSender and cbc:DocumentDescription = '##INVOICE|URL##']"
-                 priority="144"
+                 priority="136"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -3959,7 +3958,7 @@ correct format.
                                       id="GR-R-008-3">
                      <xsl:attribute name="test">string-length(normalize-space(cac:Attachment/cac:ExternalReference/cbc:URI))&gt;0</xsl:attribute>
                      <svrl:text>[GR-R-008-3]-When Supplier is Greek and the INVOICE URL Document reference
-        exists, the External Reference URI SHOULD be present</svrl:text>
+        exists, the External Reference URI MUST be present</svrl:text>
                   </svrl:failed-assert>
                </xsl:if>
             </schxslt:rule>
@@ -3972,7 +3971,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:AccountingCustomerParty[$isGreekSender]/cac:Party"
-                 priority="143"
+                 priority="135"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -4022,7 +4021,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:AccountingSupplierParty/cac:Party[$accountingSupplierCountry='GR' or $accountingSupplierCountry='EL']/cbc:EndpointID"
-                 priority="142"
+                 priority="134"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -4074,7 +4073,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:AccountingCustomerParty[$isGreekSenderandReceiver]/cac:Party"
-                 priority="141"
+                 priority="133"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -4124,7 +4123,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:AccountingCustomerParty[$isGreekSenderandReceiver]/cac:Party/cbc:EndpointID"
-                 priority="140"
+                 priority="132"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -4176,7 +4175,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote[$SupplierCountry = 'IS'] | ubl-invoice:Invoice[$SupplierCountry = 'IS']"
-                 priority="139"
+                 priority="131"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -4304,7 +4303,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote[$SupplierCountry = 'IS' and $CustomerCountry = 'IS']/cac:AccountingCustomerParty | ubl-invoice:Invoice[$SupplierCountry = 'IS' and $CustomerCountry = 'IS']/cac:AccountingCustomerParty"
-                 priority="138"
+                 priority="130"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -4366,7 +4365,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cbc:CreditNoteTypeCode[$supplierCountryIsNL]"
-                 priority="137"
+                 priority="129"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -4417,7 +4416,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:AccountingSupplierParty/cac:Party/cac:PostalAddress[$supplierCountryIsNL]"
-                 priority="136"
+                 priority="128"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -4469,7 +4468,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID[$supplierCountryIsNL]"
-                 priority="135"
+                 priority="127"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -4519,7 +4518,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:AccountingCustomerParty/cac:Party/cac:PostalAddress[$supplierCountryIsNL and $customerCountryIsNL]"
-                 priority="134"
+                 priority="126"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -4571,7 +4570,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID[$supplierCountryIsNL and $customerCountryIsNL]"
-                 priority="133"
+                 priority="125"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -4622,7 +4621,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:TaxRepresentativeParty/cac:PostalAddress[$supplierCountryIsNL and $taxRepresentativeCountryIsNL]"
-                 priority="132"
+                 priority="124"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -4674,7 +4673,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:LegalMonetaryTotal[$supplierCountryIsNL]"
-                 priority="131"
+                 priority="123"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -4724,7 +4723,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:PaymentMeans[$supplierCountryIsNL and $customerCountryIsNL]"
-                 priority="130"
+                 priority="122"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -4775,7 +4774,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:OrderLineReference/cbc:LineID[$supplierCountryIsNL]"
-                 priority="129"
+                 priority="121"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -4826,7 +4825,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="(/ubl-invoice:Invoice | /ubl-creditnote:CreditNote)[$supplierCountryIsDE and $customerCountryIsDE]"
-                 priority="128"
+                 priority="120"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:variable name="supportedVATCodes"
@@ -4992,7 +4991,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="(/ubl-invoice:Invoice/cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference | /ubl-creditnote:CreditNote/cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference)[$supplierCountryIsDE and $customerCountryIsDE]"
-                 priority="127"
+                 priority="119"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -5022,14 +5021,14 @@ correct format.
                      <xsl:attribute name="document" select="$documentUri"/>
                   </xsl:if>
                </svrl:fired-rule>
-               <xsl:if test="not(matches(cbc:URI, $XR-URL-REGEX))">
+               <xsl:if test="not(matches(normalize-space(cbc:URI), $XR-URL-REGEX))">
                   <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
                                       location="{schxslt:location(.)}"
-                                      flag="warning"
+                                      flag="fatal"
                                       id="DE-R-T02">
-                     <xsl:attribute name="test">matches(cbc:URI, $XR-URL-REGEX)</xsl:attribute>
+                     <xsl:attribute name="test">matches(normalize-space(cbc:URI), $XR-URL-REGEX)</xsl:attribute>
                      <svrl:text>[DE-R-T02]-If both
-        supplier and customer are located in Germany, BT-124 "External document location" must
+        supplier and customer are located in Germany, BT-124 "External document location" MUST
         contain an absolute URL with valid scheme.</svrl:text>
                   </svrl:failed-assert>
                </xsl:if>
@@ -5043,7 +5042,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="(/ubl-invoice:Invoice/cac:AccountingSupplierParty | /ubl-creditnote:CreditNote/cac:AccountingSupplierParty)[$supplierCountryIsDE and $customerCountryIsDE]"
-                 priority="126"
+                 priority="118"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -5093,7 +5092,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="(/ubl-invoice:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress | /ubl-creditnote:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress)[$supplierCountryIsDE and $customerCountryIsDE]"
-                 priority="125"
+                 priority="117"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -5155,7 +5154,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="(/ubl-invoice:Invoice/cac:AccountingSupplierParty/cac:Party/cac:Contact | /ubl-creditnote:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:Contact)[$supplierCountryIsDE and $customerCountryIsDE]"
-                 priority="124"
+                 priority="116"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -5251,7 +5250,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="(/ubl-invoice:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress | /ubl-creditnote:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress)[$supplierCountryIsDE and $customerCountryIsDE]"
-                 priority="123"
+                 priority="115"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -5313,7 +5312,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="(/ubl-invoice:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address | /ubl-creditnote:CreditNote/cac:Delivery/cac:DeliveryLocation/cac:Address)[$supplierCountryIsDE and $customerCountryIsDE]"
-                 priority="122"
+                 priority="114"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -5375,7 +5374,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="(/ubl-invoice:Invoice/cac:PaymentMeans[normalize-space(cbc:PaymentMeansCode) = ('30','58')] | /ubl-creditnote:CreditNote/cac:PaymentMeans[normalize-space(cbc:PaymentMeansCode) = ('30','58')])[$supplierCountryIsDE and $customerCountryIsDE]"
-                 priority="121"
+                 priority="113"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -5448,7 +5447,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="(/ubl-invoice:Invoice/cac:PaymentMeans[normalize-space(cbc:PaymentMeansCode) = ('48','54','55')] |/ubl-creditnote:CreditNote/cac:PaymentMeans[normalize-space(cbc:PaymentMeansCode) = ('48','54','55')])[$supplierCountryIsDE and $customerCountryIsDE]"
-                 priority="120"
+                 priority="112"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -5510,7 +5509,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="(/ubl-invoice:Invoice/cac:PaymentMeans[normalize-space(cbc:PaymentMeansCode) = '59'] | /ubl-creditnote:CreditNote/cac:PaymentMeans[normalize-space(cbc:PaymentMeansCode) = '59'])[$supplierCountryIsDE and $customerCountryIsDE]"
-                 priority="119"
+                 priority="111"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -5583,7 +5582,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="(/ubl-invoice:Invoice/cac:TaxTotal/cac:TaxSubtotal | /ubl-creditnote:CreditNote/cac:TaxTotal/cac:TaxSubtotal)[$supplierCountryIsDE and $customerCountryIsDE]"
-                 priority="118"
+                 priority="110"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -5633,7 +5632,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice[$supplierCountry = 'SK' and $customerCountry = 'SK']"
-                 priority="117"
+                 priority="109"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -5684,7 +5683,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cbc:EmbeddedDocumentBinaryObject[@mimeCode]"
-                 priority="116"
+                 priority="108"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -5720,7 +5719,7 @@ correct format.
                                       flag="fatal"
                                       id="PEPPOL-EN16931-CL001">
                      <xsl:attribute name="test">           some $code in $MIMECODE             satisfies @mimeCode = $code</xsl:attribute>
-                     <svrl:text>[PEPPOL-EN16931-CL001]-Mime code must be according to subset of IANA code list.</svrl:text>
+                     <svrl:text>[PEPPOL-EN16931-CL001]-Mime code MUST be according to subset of IANA code list.</svrl:text>
                   </svrl:failed-assert>
                </xsl:if>
             </schxslt:rule>
@@ -5733,7 +5732,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:AllowanceCharge[cbc:ChargeIndicator = 'false']/cbc:AllowanceChargeReasonCode"
-                 priority="115"
+                 priority="107"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -5783,7 +5782,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:AllowanceCharge[cbc:ChargeIndicator = 'true']/cbc:AllowanceChargeReasonCode"
-                 priority="114"
+                 priority="106"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -5832,7 +5831,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:InvoicePeriod/cbc:DescriptionCode"
-                 priority="113"
+                 priority="105"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -5868,7 +5867,7 @@ correct format.
                                       flag="fatal"
                                       id="PEPPOL-EN16931-CL006">
                      <xsl:attribute name="test">           some $code in $UNCL2005             satisfies normalize-space(text()) = $code</xsl:attribute>
-                     <svrl:text>[PEPPOL-EN16931-CL006]-Invoice period description code must be according to
+                     <svrl:text>[PEPPOL-EN16931-CL006]-Invoice period description code MUST be according to
         UNCL 2005 D.16B.</svrl:text>
                   </svrl:failed-assert>
                </xsl:if>
@@ -5882,7 +5881,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cbc:Amount | cbc:BaseAmount | cbc:PriceAmount | cbc:TaxAmount | cbc:TaxableAmount | cbc:LineExtensionAmount | cbc:TaxExclusiveAmount | cbc:TaxInclusiveAmount | cbc:AllowanceTotalAmount | cbc:ChargeTotalAmount | cbc:PrepaidAmount | cbc:PayableRoundingAmount | cbc:PayableAmount"
-                 priority="112"
+                 priority="104"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -5930,7 +5929,7 @@ correct format.
          </xsl:otherwise>
       </xsl:choose>
    </xsl:template>
-   <xsl:template match="cbc:InvoiceTypeCode" priority="111" mode="d12e269">
+   <xsl:template match="cbc:InvoiceTypeCode" priority="103" mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
          <xsl:when test="$schxslt:patterns-matched[. = 'd12e1259']">
@@ -5988,7 +5987,7 @@ correct format.
          </xsl:otherwise>
       </xsl:choose>
    </xsl:template>
-   <xsl:template match="cbc:CreditNoteTypeCode" priority="110" mode="d12e269">
+   <xsl:template match="cbc:CreditNoteTypeCode" priority="102" mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
          <xsl:when test="$schxslt:patterns-matched[. = 'd12e1259']">
@@ -6037,7 +6036,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cbc:IssueDate | cbc:DueDate | cbc:TaxPointDate | cbc:StartDate | cbc:EndDate | cbc:ActualDeliveryDate"
-                 priority="109"
+                 priority="101"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -6086,7 +6085,7 @@ correct format.
          </xsl:otherwise>
       </xsl:choose>
    </xsl:template>
-   <xsl:template match="cbc:EndpointID[@schemeID]" priority="108" mode="d12e269">
+   <xsl:template match="cbc:EndpointID[@schemeID]" priority="100" mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
          <xsl:when test="$schxslt:patterns-matched[. = 'd12e1259']">
@@ -6135,7 +6134,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:TaxCategory[upper-case(cbc:TaxExemptionReasonCode)='VATEX-EU-G']"
-                 priority="107"
+                 priority="99"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -6185,7 +6184,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:TaxCategory[upper-case(cbc:TaxExemptionReasonCode)='VATEX-EU-O']"
-                 priority="106"
+                 priority="98"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -6235,7 +6234,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:TaxCategory[upper-case(cbc:TaxExemptionReasonCode)='VATEX-EU-IC']"
-                 priority="105"
+                 priority="97"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -6285,7 +6284,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:TaxCategory[upper-case(cbc:TaxExemptionReasonCode)='VATEX-EU-AE']"
-                 priority="104"
+                 priority="96"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -6335,7 +6334,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:TaxCategory[upper-case(cbc:TaxExemptionReasonCode)='VATEX-EU-D']"
-                 priority="103"
+                 priority="95"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -6385,7 +6384,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:TaxCategory[upper-case(cbc:TaxExemptionReasonCode)='VATEX-EU-F']"
-                 priority="102"
+                 priority="94"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -6435,7 +6434,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:TaxCategory[upper-case(cbc:TaxExemptionReasonCode)='VATEX-EU-I']"
-                 priority="101"
+                 priority="93"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -6485,7 +6484,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="cac:TaxCategory[upper-case(cbc:TaxExemptionReasonCode)='VATEX-EU-J']"
-                 priority="100"
+                 priority="92"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -6534,7 +6533,7 @@ correct format.
          </xsl:otherwise>
       </xsl:choose>
    </xsl:template>
-   <xsl:template match="ubl-creditnote:CreditNote" priority="99" mode="d12e269">
+   <xsl:template match="ubl-creditnote:CreditNote" priority="91" mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
          <xsl:when test="$schxslt:patterns-matched[. = 'd12e1387']">
@@ -6563,15 +6562,6 @@ correct format.
                      <xsl:attribute name="document" select="$documentUri"/>
                   </xsl:if>
                </svrl:fired-rule>
-               <xsl:if test="not(count(cac:AccountingCustomerParty) = 1)">
-                  <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                                      location="{schxslt:location(.)}"
-                                      flag="fatal"
-                                      id="PEPPOL-EN16931-R140">
-                     <xsl:attribute name="test">count(cac:AccountingCustomerParty) = 1</xsl:attribute>
-                     <svrl:text>[PEPPOL-EN16931-R140]-ubl-creditnote:CreditNote MUST contain exactly one cac:AccountingCustomerParty.</svrl:text>
-                  </svrl:failed-assert>
-               </xsl:if>
                <xsl:if test="not(count(cbc:CreditNoteTypeCode) = 1)">
                   <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
                                       location="{schxslt:location(.)}"
@@ -6618,7 +6608,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:AccountingCustomerParty"
-                 priority="98"
+                 priority="90"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -6667,7 +6657,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:AccountingCustomerParty/cac:Party"
-                 priority="97"
+                 priority="89"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -6734,7 +6724,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity"
-                 priority="96"
+                 priority="88"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -6783,7 +6773,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme"
-                 priority="95"
+                 priority="87"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -6832,7 +6822,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cac:TaxScheme"
-                 priority="94"
+                 priority="86"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -6881,7 +6871,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress"
-                 priority="93"
+                 priority="85"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -6929,57 +6919,8 @@ correct format.
          </xsl:otherwise>
       </xsl:choose>
    </xsl:template>
-   <xsl:template match="ubl-creditnote:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:AddressLine"
-                 priority="92"
-                 mode="d12e269">
-      <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
-      <xsl:choose>
-         <xsl:when test="$schxslt:patterns-matched[. = 'd12e1387']">
-            <schxslt:rule pattern="d12e1387">
-               <xsl:comment xmlns:svrl="http://purl.oclc.org/dsdl/svrl">WARNING: Rule for context "ubl-creditnote:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:AddressLine" shadowed by preceding rule</xsl:comment>
-               <svrl:suppressed-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl">
-                  <xsl:attribute name="context">ubl-creditnote:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:AddressLine</xsl:attribute>
-                  <xsl:variable name="documentUri" as="xs:anyURI?" select="document-uri()"/>
-                  <xsl:if test="exists($documentUri)">
-                     <xsl:attribute name="document" select="$documentUri"/>
-                  </xsl:if>
-               </svrl:suppressed-rule>
-            </schxslt:rule>
-            <xsl:next-match>
-               <xsl:with-param name="schxslt:patterns-matched"
-                               as="xs:string*"
-                               select="$schxslt:patterns-matched"/>
-            </xsl:next-match>
-         </xsl:when>
-         <xsl:otherwise>
-            <schxslt:rule pattern="d12e1387">
-               <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl">
-                  <xsl:attribute name="context">ubl-creditnote:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:AddressLine</xsl:attribute>
-                  <xsl:variable name="documentUri" as="xs:anyURI?" select="document-uri()"/>
-                  <xsl:if test="exists($documentUri)">
-                     <xsl:attribute name="document" select="$documentUri"/>
-                  </xsl:if>
-               </svrl:fired-rule>
-               <xsl:if test="not(count(cbc:Line) = 1)">
-                  <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                                      location="{schxslt:location(.)}"
-                                      flag="fatal"
-                                      id="PEPPOL-EN16931-R147">
-                     <xsl:attribute name="test">count(cbc:Line) = 1</xsl:attribute>
-                     <svrl:text>[PEPPOL-EN16931-R147]-ubl-creditnote:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:AddressLine MUST contain exactly one cbc:Line.</svrl:text>
-                  </svrl:failed-assert>
-               </xsl:if>
-            </schxslt:rule>
-            <xsl:next-match>
-               <xsl:with-param name="schxslt:patterns-matched"
-                               as="xs:string*"
-                               select="($schxslt:patterns-matched, 'd12e1387')"/>
-            </xsl:next-match>
-         </xsl:otherwise>
-      </xsl:choose>
-   </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country"
-                 priority="91"
+                 priority="84"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -7028,7 +6969,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:AccountingSupplierParty"
-                 priority="90"
+                 priority="83"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -7077,7 +7018,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:AccountingSupplierParty/cac:Party"
-                 priority="89"
+                 priority="82"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -7144,7 +7085,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity"
-                 priority="88"
+                 priority="81"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -7193,7 +7134,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme"
-                 priority="87"
+                 priority="80"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -7242,7 +7183,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cac:TaxScheme"
-                 priority="86"
+                 priority="79"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -7291,7 +7232,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress"
-                 priority="85"
+                 priority="78"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -7339,57 +7280,8 @@ correct format.
          </xsl:otherwise>
       </xsl:choose>
    </xsl:template>
-   <xsl:template match="ubl-creditnote:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:AddressLine"
-                 priority="84"
-                 mode="d12e269">
-      <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
-      <xsl:choose>
-         <xsl:when test="$schxslt:patterns-matched[. = 'd12e1387']">
-            <schxslt:rule pattern="d12e1387">
-               <xsl:comment xmlns:svrl="http://purl.oclc.org/dsdl/svrl">WARNING: Rule for context "ubl-creditnote:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:AddressLine" shadowed by preceding rule</xsl:comment>
-               <svrl:suppressed-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl">
-                  <xsl:attribute name="context">ubl-creditnote:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:AddressLine</xsl:attribute>
-                  <xsl:variable name="documentUri" as="xs:anyURI?" select="document-uri()"/>
-                  <xsl:if test="exists($documentUri)">
-                     <xsl:attribute name="document" select="$documentUri"/>
-                  </xsl:if>
-               </svrl:suppressed-rule>
-            </schxslt:rule>
-            <xsl:next-match>
-               <xsl:with-param name="schxslt:patterns-matched"
-                               as="xs:string*"
-                               select="$schxslt:patterns-matched"/>
-            </xsl:next-match>
-         </xsl:when>
-         <xsl:otherwise>
-            <schxslt:rule pattern="d12e1387">
-               <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl">
-                  <xsl:attribute name="context">ubl-creditnote:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:AddressLine</xsl:attribute>
-                  <xsl:variable name="documentUri" as="xs:anyURI?" select="document-uri()"/>
-                  <xsl:if test="exists($documentUri)">
-                     <xsl:attribute name="document" select="$documentUri"/>
-                  </xsl:if>
-               </svrl:fired-rule>
-               <xsl:if test="not(count(cbc:Line) = 1)">
-                  <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                                      location="{schxslt:location(.)}"
-                                      flag="fatal"
-                                      id="PEPPOL-EN16931-R157">
-                     <xsl:attribute name="test">count(cbc:Line) = 1</xsl:attribute>
-                     <svrl:text>[PEPPOL-EN16931-R157]-ubl-creditnote:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:AddressLine MUST contain exactly one cbc:Line.</svrl:text>
-                  </svrl:failed-assert>
-               </xsl:if>
-            </schxslt:rule>
-            <xsl:next-match>
-               <xsl:with-param name="schxslt:patterns-matched"
-                               as="xs:string*"
-                               select="($schxslt:patterns-matched, 'd12e1387')"/>
-            </xsl:next-match>
-         </xsl:otherwise>
-      </xsl:choose>
-   </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country"
-                 priority="83"
+                 priority="77"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -7438,7 +7330,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference"
-                 priority="82"
+                 priority="76"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -7487,7 +7379,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:AllowanceCharge"
-                 priority="81"
+                 priority="75"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -7536,7 +7428,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:AllowanceCharge/cac:TaxCategory"
-                 priority="80"
+                 priority="74"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -7566,15 +7458,6 @@ correct format.
                      <xsl:attribute name="document" select="$documentUri"/>
                   </xsl:if>
                </svrl:fired-rule>
-               <xsl:if test="not(count(cac:TaxScheme) = 1)">
-                  <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                                      location="{schxslt:location(.)}"
-                                      flag="fatal"
-                                      id="PEPPOL-EN16931-R163">
-                     <xsl:attribute name="test">count(cac:TaxScheme) = 1</xsl:attribute>
-                     <svrl:text>[PEPPOL-EN16931-R163]-ubl-creditnote:CreditNote/cac:AllowanceCharge/cac:TaxCategory MUST contain exactly one cac:TaxScheme.</svrl:text>
-                  </svrl:failed-assert>
-               </xsl:if>
                <xsl:if test="not(count(cbc:ID) = 1)">
                   <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
                                       location="{schxslt:location(.)}"
@@ -7594,7 +7477,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:AllowanceCharge/cac:TaxCategory/cac:TaxScheme"
-                 priority="79"
+                 priority="73"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -7643,7 +7526,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:BillingReference"
-                 priority="78"
+                 priority="72"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -7692,7 +7575,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:CreditNoteLine"
-                 priority="77"
+                 priority="71"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -7768,7 +7651,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:CreditNoteLine/cac:DocumentReference"
-                 priority="76"
+                 priority="70"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -7817,7 +7700,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:CreditNoteLine/cac:Item"
-                 priority="75"
+                 priority="69"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -7875,7 +7758,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:CreditNoteLine/cac:Item/cac:AdditionalItemProperty"
-                 priority="74"
+                 priority="68"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -7924,7 +7807,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:CreditNoteLine/cac:Item/cac:ClassifiedTaxCategory"
-                 priority="73"
+                 priority="67"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -7954,15 +7837,6 @@ correct format.
                      <xsl:attribute name="document" select="$documentUri"/>
                   </xsl:if>
                </svrl:fired-rule>
-               <xsl:if test="not(count(cac:TaxScheme) = 1)">
-                  <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                                      location="{schxslt:location(.)}"
-                                      flag="fatal"
-                                      id="PEPPOL-EN16931-R171">
-                     <xsl:attribute name="test">count(cac:TaxScheme) = 1</xsl:attribute>
-                     <svrl:text>[PEPPOL-EN16931-R171]-ubl-creditnote:CreditNote/cac:CreditNoteLine/cac:Item/cac:ClassifiedTaxCategory MUST contain exactly one cac:TaxScheme.</svrl:text>
-                  </svrl:failed-assert>
-               </xsl:if>
                <xsl:if test="not(count(cbc:ID) = 1)">
                   <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
                                       location="{schxslt:location(.)}"
@@ -7982,7 +7856,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:CreditNoteLine/cac:Item/cac:ClassifiedTaxCategory/cac:TaxScheme"
-                 priority="72"
+                 priority="66"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -8031,7 +7905,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:CreditNoteLine/cac:Item/cac:CommodityClassification"
-                 priority="71"
+                 priority="65"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -8080,7 +7954,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:CreditNoteLine/cac:Item/cac:OriginCountry"
-                 priority="70"
+                 priority="64"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -8129,7 +8003,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:Delivery/cac:DeliveryLocation/cac:Address"
-                 priority="69"
+                 priority="63"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -8177,57 +8051,8 @@ correct format.
          </xsl:otherwise>
       </xsl:choose>
    </xsl:template>
-   <xsl:template match="ubl-creditnote:CreditNote/cac:Delivery/cac:DeliveryLocation/cac:Address/cac:AddressLine"
-                 priority="68"
-                 mode="d12e269">
-      <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
-      <xsl:choose>
-         <xsl:when test="$schxslt:patterns-matched[. = 'd12e1387']">
-            <schxslt:rule pattern="d12e1387">
-               <xsl:comment xmlns:svrl="http://purl.oclc.org/dsdl/svrl">WARNING: Rule for context "ubl-creditnote:CreditNote/cac:Delivery/cac:DeliveryLocation/cac:Address/cac:AddressLine" shadowed by preceding rule</xsl:comment>
-               <svrl:suppressed-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl">
-                  <xsl:attribute name="context">ubl-creditnote:CreditNote/cac:Delivery/cac:DeliveryLocation/cac:Address/cac:AddressLine</xsl:attribute>
-                  <xsl:variable name="documentUri" as="xs:anyURI?" select="document-uri()"/>
-                  <xsl:if test="exists($documentUri)">
-                     <xsl:attribute name="document" select="$documentUri"/>
-                  </xsl:if>
-               </svrl:suppressed-rule>
-            </schxslt:rule>
-            <xsl:next-match>
-               <xsl:with-param name="schxslt:patterns-matched"
-                               as="xs:string*"
-                               select="$schxslt:patterns-matched"/>
-            </xsl:next-match>
-         </xsl:when>
-         <xsl:otherwise>
-            <schxslt:rule pattern="d12e1387">
-               <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl">
-                  <xsl:attribute name="context">ubl-creditnote:CreditNote/cac:Delivery/cac:DeliveryLocation/cac:Address/cac:AddressLine</xsl:attribute>
-                  <xsl:variable name="documentUri" as="xs:anyURI?" select="document-uri()"/>
-                  <xsl:if test="exists($documentUri)">
-                     <xsl:attribute name="document" select="$documentUri"/>
-                  </xsl:if>
-               </svrl:fired-rule>
-               <xsl:if test="not(count(cbc:Line) = 1)">
-                  <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                                      location="{schxslt:location(.)}"
-                                      flag="fatal"
-                                      id="PEPPOL-EN16931-R180">
-                     <xsl:attribute name="test">count(cbc:Line) = 1</xsl:attribute>
-                     <svrl:text>[PEPPOL-EN16931-R180]-ubl-creditnote:CreditNote/cac:Delivery/cac:DeliveryLocation/cac:Address/cac:AddressLine MUST contain exactly one cbc:Line.</svrl:text>
-                  </svrl:failed-assert>
-               </xsl:if>
-            </schxslt:rule>
-            <xsl:next-match>
-               <xsl:with-param name="schxslt:patterns-matched"
-                               as="xs:string*"
-                               select="($schxslt:patterns-matched, 'd12e1387')"/>
-            </xsl:next-match>
-         </xsl:otherwise>
-      </xsl:choose>
-   </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:Delivery/cac:DeliveryLocation/cac:Address/cac:Country"
-                 priority="67"
+                 priority="62"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -8276,7 +8101,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:Delivery/cac:DeliveryParty"
-                 priority="66"
+                 priority="61"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -8325,7 +8150,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:LegalMonetaryTotal"
-                 priority="65"
+                 priority="60"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -8392,7 +8217,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:PayeeParty"
-                 priority="64"
+                 priority="59"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -8441,7 +8266,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:PayeeParty/cac:PartyLegalEntity"
-                 priority="63"
+                 priority="58"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -8490,7 +8315,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:PaymentMeans/cac:PayeeFinancialAccount"
-                 priority="62"
+                 priority="57"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -8539,7 +8364,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:PaymentMeans/cac:PayeeFinancialAccount/cac:FinancialInstitutionBranch"
-                 priority="61"
+                 priority="56"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -8588,7 +8413,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:PaymentMeans/cac:PaymentMandate/cac:PayerFinancialAccount"
-                 priority="60"
+                 priority="55"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -8637,7 +8462,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:PaymentTerms"
-                 priority="59"
+                 priority="54"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -8686,7 +8511,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:TaxRepresentativeParty"
-                 priority="58"
+                 priority="53"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -8753,7 +8578,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:TaxRepresentativeParty/cac:PartyTaxScheme"
-                 priority="57"
+                 priority="52"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -8802,7 +8627,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:TaxRepresentativeParty/cac:PartyTaxScheme/cac:TaxScheme"
-                 priority="56"
+                 priority="51"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -8851,7 +8676,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:TaxRepresentativeParty/cac:PostalAddress"
-                 priority="55"
+                 priority="50"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -8899,57 +8724,8 @@ correct format.
          </xsl:otherwise>
       </xsl:choose>
    </xsl:template>
-   <xsl:template match="ubl-creditnote:CreditNote/cac:TaxRepresentativeParty/cac:PostalAddress/cac:AddressLine"
-                 priority="54"
-                 mode="d12e269">
-      <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
-      <xsl:choose>
-         <xsl:when test="$schxslt:patterns-matched[. = 'd12e1387']">
-            <schxslt:rule pattern="d12e1387">
-               <xsl:comment xmlns:svrl="http://purl.oclc.org/dsdl/svrl">WARNING: Rule for context "ubl-creditnote:CreditNote/cac:TaxRepresentativeParty/cac:PostalAddress/cac:AddressLine" shadowed by preceding rule</xsl:comment>
-               <svrl:suppressed-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl">
-                  <xsl:attribute name="context">ubl-creditnote:CreditNote/cac:TaxRepresentativeParty/cac:PostalAddress/cac:AddressLine</xsl:attribute>
-                  <xsl:variable name="documentUri" as="xs:anyURI?" select="document-uri()"/>
-                  <xsl:if test="exists($documentUri)">
-                     <xsl:attribute name="document" select="$documentUri"/>
-                  </xsl:if>
-               </svrl:suppressed-rule>
-            </schxslt:rule>
-            <xsl:next-match>
-               <xsl:with-param name="schxslt:patterns-matched"
-                               as="xs:string*"
-                               select="$schxslt:patterns-matched"/>
-            </xsl:next-match>
-         </xsl:when>
-         <xsl:otherwise>
-            <schxslt:rule pattern="d12e1387">
-               <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl">
-                  <xsl:attribute name="context">ubl-creditnote:CreditNote/cac:TaxRepresentativeParty/cac:PostalAddress/cac:AddressLine</xsl:attribute>
-                  <xsl:variable name="documentUri" as="xs:anyURI?" select="document-uri()"/>
-                  <xsl:if test="exists($documentUri)">
-                     <xsl:attribute name="document" select="$documentUri"/>
-                  </xsl:if>
-               </svrl:fired-rule>
-               <xsl:if test="not(count(cbc:Line) = 1)">
-                  <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                                      location="{schxslt:location(.)}"
-                                      flag="fatal"
-                                      id="PEPPOL-EN16931-R198">
-                     <xsl:attribute name="test">count(cbc:Line) = 1</xsl:attribute>
-                     <svrl:text>[PEPPOL-EN16931-R198]-ubl-creditnote:CreditNote/cac:TaxRepresentativeParty/cac:PostalAddress/cac:AddressLine MUST contain exactly one cbc:Line.</svrl:text>
-                  </svrl:failed-assert>
-               </xsl:if>
-            </schxslt:rule>
-            <xsl:next-match>
-               <xsl:with-param name="schxslt:patterns-matched"
-                               as="xs:string*"
-                               select="($schxslt:patterns-matched, 'd12e1387')"/>
-            </xsl:next-match>
-         </xsl:otherwise>
-      </xsl:choose>
-   </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:TaxRepresentativeParty/cac:PostalAddress/cac:Country"
-                 priority="53"
+                 priority="49"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -8998,7 +8774,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:TaxTotal/cac:TaxSubtotal"
-                 priority="52"
+                 priority="48"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -9047,7 +8823,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory"
-                 priority="51"
+                 priority="47"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -9077,15 +8853,6 @@ correct format.
                      <xsl:attribute name="document" select="$documentUri"/>
                   </xsl:if>
                </svrl:fired-rule>
-               <xsl:if test="not(count(cac:TaxScheme) = 1)">
-                  <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                                      location="{schxslt:location(.)}"
-                                      flag="fatal"
-                                      id="PEPPOL-EN16931-R201">
-                     <xsl:attribute name="test">count(cac:TaxScheme) = 1</xsl:attribute>
-                     <svrl:text>[PEPPOL-EN16931-R201]-ubl-creditnote:CreditNote/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory MUST contain exactly one cac:TaxScheme.</svrl:text>
-                  </svrl:failed-assert>
-               </xsl:if>
                <xsl:if test="not(count(cbc:ID) = 1)">
                   <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
                                       location="{schxslt:location(.)}"
@@ -9105,7 +8872,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-creditnote:CreditNote/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme"
-                 priority="50"
+                 priority="46"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -9153,7 +8920,7 @@ correct format.
          </xsl:otherwise>
       </xsl:choose>
    </xsl:template>
-   <xsl:template match="ubl-invoice:Invoice" priority="49" mode="d12e269">
+   <xsl:template match="ubl-invoice:Invoice" priority="45" mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
          <xsl:when test="$schxslt:patterns-matched[. = 'd12e1387']">
@@ -9182,15 +8949,6 @@ correct format.
                      <xsl:attribute name="document" select="$documentUri"/>
                   </xsl:if>
                </svrl:fired-rule>
-               <xsl:if test="not(count(cac:AccountingCustomerParty) = 1)">
-                  <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                                      location="{schxslt:location(.)}"
-                                      flag="fatal"
-                                      id="PEPPOL-EN16931-R209">
-                     <xsl:attribute name="test">count(cac:AccountingCustomerParty) = 1</xsl:attribute>
-                     <svrl:text>[PEPPOL-EN16931-R209]-ubl-invoice:Invoice MUST contain exactly one cac:AccountingCustomerParty.</svrl:text>
-                  </svrl:failed-assert>
-               </xsl:if>
                <xsl:if test="not(count(cbc:CustomizationID) = 1)">
                   <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
                                       location="{schxslt:location(.)}"
@@ -9237,7 +8995,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:AccountingCustomerParty"
-                 priority="48"
+                 priority="44"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -9286,7 +9044,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:AccountingCustomerParty/cac:Party"
-                 priority="47"
+                 priority="43"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -9353,7 +9111,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity"
-                 priority="46"
+                 priority="42"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -9402,7 +9160,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme"
-                 priority="45"
+                 priority="41"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -9451,7 +9209,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cac:TaxScheme"
-                 priority="44"
+                 priority="40"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -9500,7 +9258,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress"
-                 priority="43"
+                 priority="39"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -9548,57 +9306,8 @@ correct format.
          </xsl:otherwise>
       </xsl:choose>
    </xsl:template>
-   <xsl:template match="ubl-invoice:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:AddressLine"
-                 priority="42"
-                 mode="d12e269">
-      <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
-      <xsl:choose>
-         <xsl:when test="$schxslt:patterns-matched[. = 'd12e1387']">
-            <schxslt:rule pattern="d12e1387">
-               <xsl:comment xmlns:svrl="http://purl.oclc.org/dsdl/svrl">WARNING: Rule for context "ubl-invoice:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:AddressLine" shadowed by preceding rule</xsl:comment>
-               <svrl:suppressed-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl">
-                  <xsl:attribute name="context">ubl-invoice:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:AddressLine</xsl:attribute>
-                  <xsl:variable name="documentUri" as="xs:anyURI?" select="document-uri()"/>
-                  <xsl:if test="exists($documentUri)">
-                     <xsl:attribute name="document" select="$documentUri"/>
-                  </xsl:if>
-               </svrl:suppressed-rule>
-            </schxslt:rule>
-            <xsl:next-match>
-               <xsl:with-param name="schxslt:patterns-matched"
-                               as="xs:string*"
-                               select="$schxslt:patterns-matched"/>
-            </xsl:next-match>
-         </xsl:when>
-         <xsl:otherwise>
-            <schxslt:rule pattern="d12e1387">
-               <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl">
-                  <xsl:attribute name="context">ubl-invoice:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:AddressLine</xsl:attribute>
-                  <xsl:variable name="documentUri" as="xs:anyURI?" select="document-uri()"/>
-                  <xsl:if test="exists($documentUri)">
-                     <xsl:attribute name="document" select="$documentUri"/>
-                  </xsl:if>
-               </svrl:fired-rule>
-               <xsl:if test="not(count(cbc:Line) = 1)">
-                  <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                                      location="{schxslt:location(.)}"
-                                      flag="fatal"
-                                      id="PEPPOL-EN16931-R216">
-                     <xsl:attribute name="test">count(cbc:Line) = 1</xsl:attribute>
-                     <svrl:text>[PEPPOL-EN16931-R216]-ubl-invoice:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:AddressLine MUST contain exactly one cbc:Line.</svrl:text>
-                  </svrl:failed-assert>
-               </xsl:if>
-            </schxslt:rule>
-            <xsl:next-match>
-               <xsl:with-param name="schxslt:patterns-matched"
-                               as="xs:string*"
-                               select="($schxslt:patterns-matched, 'd12e1387')"/>
-            </xsl:next-match>
-         </xsl:otherwise>
-      </xsl:choose>
-   </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country"
-                 priority="41"
+                 priority="38"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -9647,7 +9356,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:AccountingSupplierParty"
-                 priority="40"
+                 priority="37"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -9696,7 +9405,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:AccountingSupplierParty/cac:Party"
-                 priority="39"
+                 priority="36"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -9763,7 +9472,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity"
-                 priority="38"
+                 priority="35"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -9812,7 +9521,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme"
-                 priority="37"
+                 priority="34"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -9861,7 +9570,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cac:TaxScheme"
-                 priority="36"
+                 priority="33"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -9910,7 +9619,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress"
-                 priority="35"
+                 priority="32"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -9958,57 +9667,8 @@ correct format.
          </xsl:otherwise>
       </xsl:choose>
    </xsl:template>
-   <xsl:template match="ubl-invoice:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:AddressLine"
-                 priority="34"
-                 mode="d12e269">
-      <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
-      <xsl:choose>
-         <xsl:when test="$schxslt:patterns-matched[. = 'd12e1387']">
-            <schxslt:rule pattern="d12e1387">
-               <xsl:comment xmlns:svrl="http://purl.oclc.org/dsdl/svrl">WARNING: Rule for context "ubl-invoice:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:AddressLine" shadowed by preceding rule</xsl:comment>
-               <svrl:suppressed-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl">
-                  <xsl:attribute name="context">ubl-invoice:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:AddressLine</xsl:attribute>
-                  <xsl:variable name="documentUri" as="xs:anyURI?" select="document-uri()"/>
-                  <xsl:if test="exists($documentUri)">
-                     <xsl:attribute name="document" select="$documentUri"/>
-                  </xsl:if>
-               </svrl:suppressed-rule>
-            </schxslt:rule>
-            <xsl:next-match>
-               <xsl:with-param name="schxslt:patterns-matched"
-                               as="xs:string*"
-                               select="$schxslt:patterns-matched"/>
-            </xsl:next-match>
-         </xsl:when>
-         <xsl:otherwise>
-            <schxslt:rule pattern="d12e1387">
-               <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl">
-                  <xsl:attribute name="context">ubl-invoice:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:AddressLine</xsl:attribute>
-                  <xsl:variable name="documentUri" as="xs:anyURI?" select="document-uri()"/>
-                  <xsl:if test="exists($documentUri)">
-                     <xsl:attribute name="document" select="$documentUri"/>
-                  </xsl:if>
-               </svrl:fired-rule>
-               <xsl:if test="not(count(cbc:Line) = 1)">
-                  <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                                      location="{schxslt:location(.)}"
-                                      flag="fatal"
-                                      id="PEPPOL-EN16931-R226">
-                     <xsl:attribute name="test">count(cbc:Line) = 1</xsl:attribute>
-                     <svrl:text>[PEPPOL-EN16931-R226]-ubl-invoice:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:AddressLine MUST contain exactly one cbc:Line.</svrl:text>
-                  </svrl:failed-assert>
-               </xsl:if>
-            </schxslt:rule>
-            <xsl:next-match>
-               <xsl:with-param name="schxslt:patterns-matched"
-                               as="xs:string*"
-                               select="($schxslt:patterns-matched, 'd12e1387')"/>
-            </xsl:next-match>
-         </xsl:otherwise>
-      </xsl:choose>
-   </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country"
-                 priority="33"
+                 priority="31"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -10057,7 +9717,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference"
-                 priority="32"
+                 priority="30"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -10106,7 +9766,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:AllowanceCharge"
-                 priority="31"
+                 priority="29"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -10155,7 +9815,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:AllowanceCharge/cac:TaxCategory"
-                 priority="30"
+                 priority="28"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -10185,15 +9845,6 @@ correct format.
                      <xsl:attribute name="document" select="$documentUri"/>
                   </xsl:if>
                </svrl:fired-rule>
-               <xsl:if test="not(count(cac:TaxScheme) = 1)">
-                  <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                                      location="{schxslt:location(.)}"
-                                      flag="fatal"
-                                      id="PEPPOL-EN16931-R232">
-                     <xsl:attribute name="test">count(cac:TaxScheme) = 1</xsl:attribute>
-                     <svrl:text>[PEPPOL-EN16931-R232]-ubl-invoice:Invoice/cac:AllowanceCharge/cac:TaxCategory MUST contain exactly one cac:TaxScheme.</svrl:text>
-                  </svrl:failed-assert>
-               </xsl:if>
                <xsl:if test="not(count(cbc:ID) = 1)">
                   <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
                                       location="{schxslt:location(.)}"
@@ -10213,7 +9864,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:AllowanceCharge/cac:TaxCategory/cac:TaxScheme"
-                 priority="29"
+                 priority="27"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -10262,7 +9913,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:BillingReference"
-                 priority="28"
+                 priority="26"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -10311,7 +9962,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address"
-                 priority="27"
+                 priority="25"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -10359,57 +10010,8 @@ correct format.
          </xsl:otherwise>
       </xsl:choose>
    </xsl:template>
-   <xsl:template match="ubl-invoice:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cac:AddressLine"
-                 priority="26"
-                 mode="d12e269">
-      <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
-      <xsl:choose>
-         <xsl:when test="$schxslt:patterns-matched[. = 'd12e1387']">
-            <schxslt:rule pattern="d12e1387">
-               <xsl:comment xmlns:svrl="http://purl.oclc.org/dsdl/svrl">WARNING: Rule for context "ubl-invoice:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cac:AddressLine" shadowed by preceding rule</xsl:comment>
-               <svrl:suppressed-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl">
-                  <xsl:attribute name="context">ubl-invoice:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cac:AddressLine</xsl:attribute>
-                  <xsl:variable name="documentUri" as="xs:anyURI?" select="document-uri()"/>
-                  <xsl:if test="exists($documentUri)">
-                     <xsl:attribute name="document" select="$documentUri"/>
-                  </xsl:if>
-               </svrl:suppressed-rule>
-            </schxslt:rule>
-            <xsl:next-match>
-               <xsl:with-param name="schxslt:patterns-matched"
-                               as="xs:string*"
-                               select="$schxslt:patterns-matched"/>
-            </xsl:next-match>
-         </xsl:when>
-         <xsl:otherwise>
-            <schxslt:rule pattern="d12e1387">
-               <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl">
-                  <xsl:attribute name="context">ubl-invoice:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cac:AddressLine</xsl:attribute>
-                  <xsl:variable name="documentUri" as="xs:anyURI?" select="document-uri()"/>
-                  <xsl:if test="exists($documentUri)">
-                     <xsl:attribute name="document" select="$documentUri"/>
-                  </xsl:if>
-               </svrl:fired-rule>
-               <xsl:if test="not(count(cbc:Line) = 1)">
-                  <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                                      location="{schxslt:location(.)}"
-                                      flag="fatal"
-                                      id="PEPPOL-EN16931-R236">
-                     <xsl:attribute name="test">count(cbc:Line) = 1</xsl:attribute>
-                     <svrl:text>[PEPPOL-EN16931-R236]-ubl-invoice:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cac:AddressLine MUST contain exactly one cbc:Line.</svrl:text>
-                  </svrl:failed-assert>
-               </xsl:if>
-            </schxslt:rule>
-            <xsl:next-match>
-               <xsl:with-param name="schxslt:patterns-matched"
-                               as="xs:string*"
-                               select="($schxslt:patterns-matched, 'd12e1387')"/>
-            </xsl:next-match>
-         </xsl:otherwise>
-      </xsl:choose>
-   </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cac:Country"
-                 priority="25"
+                 priority="24"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -10458,7 +10060,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:Delivery/cac:DeliveryParty"
-                 priority="24"
+                 priority="23"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -10507,7 +10109,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:InvoiceLine"
-                 priority="23"
+                 priority="22"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -10555,15 +10157,6 @@ correct format.
                      <svrl:text>[PEPPOL-EN16931-R250]-ubl-invoice:Invoice/cac:InvoiceLine MUST contain exactly one cbc:InvoicedQuantity.</svrl:text>
                   </svrl:failed-assert>
                </xsl:if>
-               <xsl:if test="not(count(cbc:LineExtensionAmount) = 1)">
-                  <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                                      location="{schxslt:location(.)}"
-                                      flag="fatal"
-                                      id="PEPPOL-EN16931-R251">
-                     <xsl:attribute name="test">count(cbc:LineExtensionAmount) = 1</xsl:attribute>
-                     <svrl:text>[PEPPOL-EN16931-R251]-ubl-invoice:Invoice/cac:InvoiceLine MUST contain exactly one cbc:LineExtensionAmount.</svrl:text>
-                  </svrl:failed-assert>
-               </xsl:if>
             </schxslt:rule>
             <xsl:next-match>
                <xsl:with-param name="schxslt:patterns-matched"
@@ -10574,7 +10167,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:InvoiceLine/cac:DocumentReference"
-                 priority="22"
+                 priority="21"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -10623,7 +10216,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:InvoiceLine/cac:Item"
-                 priority="21"
+                 priority="20"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -10681,7 +10274,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:InvoiceLine/cac:Item/cac:AdditionalItemProperty"
-                 priority="20"
+                 priority="19"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -10730,7 +10323,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory"
-                 priority="19"
+                 priority="18"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -10760,15 +10353,6 @@ correct format.
                      <xsl:attribute name="document" select="$documentUri"/>
                   </xsl:if>
                </svrl:fired-rule>
-               <xsl:if test="not(count(cac:TaxScheme) = 1)">
-                  <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                                      location="{schxslt:location(.)}"
-                                      flag="fatal"
-                                      id="PEPPOL-EN16931-R243">
-                     <xsl:attribute name="test">count(cac:TaxScheme) = 1</xsl:attribute>
-                     <svrl:text>[PEPPOL-EN16931-R243]-ubl-invoice:Invoice/cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory MUST contain exactly one cac:TaxScheme.</svrl:text>
-                  </svrl:failed-assert>
-               </xsl:if>
                <xsl:if test="not(count(cbc:ID) = 1)">
                   <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
                                       location="{schxslt:location(.)}"
@@ -10788,7 +10372,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory/cac:TaxScheme"
-                 priority="18"
+                 priority="17"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -10837,7 +10421,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:InvoiceLine/cac:Item/cac:CommodityClassification"
-                 priority="17"
+                 priority="16"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -10886,7 +10470,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:InvoiceLine/cac:Item/cac:OriginCountry"
-                 priority="16"
+                 priority="15"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -10935,7 +10519,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:LegalMonetaryTotal"
-                 priority="15"
+                 priority="14"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -11002,7 +10586,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:PayeeParty"
-                 priority="14"
+                 priority="13"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -11051,7 +10635,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:PayeeParty/cac:PartyLegalEntity"
-                 priority="13"
+                 priority="12"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -11100,7 +10684,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:PaymentMeans/cac:PayeeFinancialAccount"
-                 priority="12"
+                 priority="11"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -11149,7 +10733,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:PaymentMeans/cac:PayeeFinancialAccount/cac:FinancialInstitutionBranch"
-                 priority="11"
+                 priority="10"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -11198,7 +10782,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:PaymentMeans/cac:PaymentMandate/cac:PayerFinancialAccount"
-                 priority="10"
+                 priority="9"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -11247,7 +10831,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:PaymentTerms"
-                 priority="9"
+                 priority="8"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -11296,7 +10880,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:TaxRepresentativeParty"
-                 priority="8"
+                 priority="7"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -11363,7 +10947,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:TaxRepresentativeParty/cac:PartyTaxScheme"
-                 priority="7"
+                 priority="6"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -11412,7 +10996,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:TaxRepresentativeParty/cac:PartyTaxScheme/cac:TaxScheme"
-                 priority="6"
+                 priority="5"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -11461,7 +11045,7 @@ correct format.
       </xsl:choose>
    </xsl:template>
    <xsl:template match="ubl-invoice:Invoice/cac:TaxRepresentativeParty/cac:PostalAddress"
-                 priority="5"
+                 priority="4"
                  mode="d12e269">
       <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
       <xsl:choose>
@@ -11498,55 +11082,6 @@ correct format.
                                       id="PEPPOL-EN16931-R267">
                      <xsl:attribute name="test">count(cac:Country) = 1</xsl:attribute>
                      <svrl:text>[PEPPOL-EN16931-R267]-ubl-invoice:Invoice/cac:TaxRepresentativeParty/cac:PostalAddress MUST contain exactly one cac:Country.</svrl:text>
-                  </svrl:failed-assert>
-               </xsl:if>
-            </schxslt:rule>
-            <xsl:next-match>
-               <xsl:with-param name="schxslt:patterns-matched"
-                               as="xs:string*"
-                               select="($schxslt:patterns-matched, 'd12e1387')"/>
-            </xsl:next-match>
-         </xsl:otherwise>
-      </xsl:choose>
-   </xsl:template>
-   <xsl:template match="ubl-invoice:Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cac:AddressLine"
-                 priority="4"
-                 mode="d12e269">
-      <xsl:param name="schxslt:patterns-matched" as="xs:string*"/>
-      <xsl:choose>
-         <xsl:when test="$schxslt:patterns-matched[. = 'd12e1387']">
-            <schxslt:rule pattern="d12e1387">
-               <xsl:comment xmlns:svrl="http://purl.oclc.org/dsdl/svrl">WARNING: Rule for context "ubl-invoice:Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cac:AddressLine" shadowed by preceding rule</xsl:comment>
-               <svrl:suppressed-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl">
-                  <xsl:attribute name="context">ubl-invoice:Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cac:AddressLine</xsl:attribute>
-                  <xsl:variable name="documentUri" as="xs:anyURI?" select="document-uri()"/>
-                  <xsl:if test="exists($documentUri)">
-                     <xsl:attribute name="document" select="$documentUri"/>
-                  </xsl:if>
-               </svrl:suppressed-rule>
-            </schxslt:rule>
-            <xsl:next-match>
-               <xsl:with-param name="schxslt:patterns-matched"
-                               as="xs:string*"
-                               select="$schxslt:patterns-matched"/>
-            </xsl:next-match>
-         </xsl:when>
-         <xsl:otherwise>
-            <schxslt:rule pattern="d12e1387">
-               <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl">
-                  <xsl:attribute name="context">ubl-invoice:Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cac:AddressLine</xsl:attribute>
-                  <xsl:variable name="documentUri" as="xs:anyURI?" select="document-uri()"/>
-                  <xsl:if test="exists($documentUri)">
-                     <xsl:attribute name="document" select="$documentUri"/>
-                  </xsl:if>
-               </svrl:fired-rule>
-               <xsl:if test="not(count(cbc:Line) = 1)">
-                  <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                                      location="{schxslt:location(.)}"
-                                      flag="fatal"
-                                      id="PEPPOL-EN16931-R266">
-                     <xsl:attribute name="test">count(cbc:Line) = 1</xsl:attribute>
-                     <svrl:text>[PEPPOL-EN16931-R266]-ubl-invoice:Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cac:AddressLine MUST contain exactly one cbc:Line.</svrl:text>
                   </svrl:failed-assert>
                </xsl:if>
             </schxslt:rule>
@@ -11687,15 +11222,6 @@ correct format.
                      <xsl:attribute name="document" select="$documentUri"/>
                   </xsl:if>
                </svrl:fired-rule>
-               <xsl:if test="not(count(cac:TaxScheme) = 1)">
-                  <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                                      location="{schxslt:location(.)}"
-                                      flag="fatal"
-                                      id="PEPPOL-EN16931-R269">
-                     <xsl:attribute name="test">count(cac:TaxScheme) = 1</xsl:attribute>
-                     <svrl:text>[PEPPOL-EN16931-R269]-ubl-invoice:Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory MUST contain exactly one cac:TaxScheme.</svrl:text>
-                  </svrl:failed-assert>
-               </xsl:if>
                <xsl:if test="not(count(cbc:ID) = 1)">
                   <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
                                       location="{schxslt:location(.)}"

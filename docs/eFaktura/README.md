@@ -26,7 +26,7 @@ Dokumentový formát je UBL 2.1, s podporou koreňových elementov `Invoice` a `
 | --- | --- | --- |
 | XML bezpečnosť | `UblXmlDocumentLoader`, `Support\Xml\SecureXmlDocumentParser` | Bezpečné parsovanie bez sieťového prístupu, limit veľkosti a podporované UBL korene. |
 | XML štruktúra | OASIS UBL 2.1 XSD, `UblSchemaValidator` | Povinnosť, typ a poradie XML elementov podľa UBL schémy. |
-| Fakturačné pravidlá | CEN/EN 16931 Schematron 1.3.17 a oficiálny OpenPeppol BIS Billing 3.0.22 z vydania `2026-Q4-MR`, `PeppolSchematronValidator` | Obchodné pravidlá faktúry, Peppol profilu a slovenské pravidlá `SK-R-001` až `SK-R-007`; CEN a Peppol verzie sa spravujú nezávisle. |
+| Fakturačné pravidlá | CEN/EN 16931 Schematron 1.3.17 a oficiálny OpenPeppol BIS Billing 3.1.0 z vydania `2026-11`, `PeppolSchematronValidator` | Obchodné pravidlá faktúry, Peppol profilu a slovenské pravidlá `SK-R-001` až `SK-R-007`; CEN a Peppol verzie sa spravujú nezávisle. |
 | Zložená lokálna kontrola | `LocalUblValidator` | Spustí nakonfigurované validačné kroky v poradí zo zoznamu; Laravel bridge predvolene používa UBL XSD, doplnkovú kontrolu BR-CO-25 a Peppol Schematron. Q4-MR Schematron obsahuje aj slovenské pravidlá. Výsledky vráti genericky podľa ID kroku. |
 | Vzdialená kontrola | Peppol Gateway `/v1/validate-document` | Kontrola podľa konfigurácie poskytovateľa; ide o samostatné sieťové volanie. |
 

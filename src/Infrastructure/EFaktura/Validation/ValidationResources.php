@@ -14,9 +14,9 @@ final class ValidationResources
     /** Version of the bundled CEN/EN 16931 validation rules. */
     public const CEN_RULES_VERSION = '1.3.17';
     /** Version of the bundled Peppol validation rules. */
-    public const PEPPOL_RULES_VERSION = '3.0.22';
+    public const PEPPOL_RULES_VERSION = '3.1.0';
     /** OpenPeppol release represented by the bundled Peppol validation rules. */
-    public const PEPPOL_RULES_RELEASE = '2026-Q4-MR';
+    public const PEPPOL_RULES_RELEASE = '2026-11';
     /** Stable identifier used for CEN/EN 16931 rule-set metadata. */
     public const CEN_RULESET_ID = 'cen_en16931';
     /** Filename of the bundled validation resource manifest. */

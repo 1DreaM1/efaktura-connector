@@ -417,7 +417,7 @@ class LocalUblValidatorTest extends TestCase
     public function testCarriesRuleGuidanceAndProvenanceThroughTheFullPipeline(): void
     {
         $guidance = new UblValidationGuidance(
-            'https://test-docs.peppol.eu/poacc/billing/3.0/2026-Q4-MR/rules/ubl-tc434/BR-02/',
+            'https://test-docs.peppol.eu/poacc/billing/3.0/rules/ubl-tc434/BR-02/',
             'Provide the invoice or credit note identifier in cbc:ID.'
         );
         $issue = new PeppolValidationIssue(

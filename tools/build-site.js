@@ -149,7 +149,7 @@ ${sec('moznosti', head('01 — 06 / Možnosti', 'Jedna knižnica. <span class="g
   { ico: '◎', c: 'g', t: 'Stav a správy MLS', p: 'Číta stav odoslaných dokladov a správy MLS vrátane obsahu konkrétneho potvrdenia.', href: 'api.html#gateway', more: 'Operácie Gateway →' },
   { ico: '⚑', c: 'o', t: 'Webhooky', p: 'Registruje, mení, stránkuje a odstraňuje webhooky a spracúva obálku udalosti. HTTP prijímanie webhookov a overenie podpisu zabezpečuje hostiteľská aplikácia.', href: 'toky.html#fl-webhook', more: 'Tok webhookov →' },
   { ico: '❖', t: 'Čítanie a zápis UBL', p: 'Bezpečne načíta faktúru alebo dobropis do doménových hodnôt a zapíše nemenný návrh dokladu do UBL 2.1 XML. Pribalené číselníky poskytujú typované lookupy.', href: 'ukazky.html', more: 'Ukážky kódu →' },
-  { ico: '✓', c: 'b', t: 'Lokálna validácia', p: 'Kontroluje UBL 2.1 XSD, BR-CO-25 a CEN EN 16931 1.3.17 spolu s Peppol BIS Billing 3.0.22 vrátane slovenských pravidiel SK-R-001 až SK-R-007.', href: 'validacia.html', more: 'Validácia →' },
+  { ico: '✓', c: 'b', t: 'Lokálna validácia', p: 'Kontroluje UBL 2.1 XSD, BR-CO-25 a CEN EN 16931 1.3.17 spolu s Peppol BIS Billing 3.1.0 vrátane slovenských pravidiel SK-R-001 až SK-R-007.', href: 'validacia.html', more: 'Validácia →' },
 ]))}
 
 ${sec('hranica', head('Hranica zodpovednosti', 'Knižnica robí operácie. <span class="gt">Vy robíte rozhodnutia.</span>', '', true) + `<div class="grid g2">
@@ -190,7 +190,7 @@ ${sec('struktura', head('Repozitár', 'Kde čo <span class="gt">patrí.</span>',
   { top: 'src/Testing/', t: 'Offline pomôcky pre testy', p: '<code>FakeSapiClient</code> a <code>FakeDocumentSubmissionGateway</code> pre testy hostiteľskej aplikácie bez poskytovateľa.' },
   { top: 'integrations/laravel/', t: 'Voliteľná integrácia Laravelu', p: 'Väzby v Laraveli, poskytovateľ služieb a šifrovaná vyrovnávacia pamäť tokenov.' },
   { top: 'resources/validation/', t: 'Verziované podklady', p: 'UBL XSD, Schematron pravidlá, Saxon HE a licenčné oznámenia.' },
-  { top: 'resources/code-lists/', t: 'Referenčné číselníky', p: 'Krajiny, ISO 4217 meny, UN/ECE jednotky, EAS a participant schémy aj 13 číselníkov Peppol Billing 2026-Q4-MR. Voliteľné aliasy jednotiek (<code>ks</code>, <code>kg</code>, <code>hod</code>) prevedie <code>UnitCodeList::unit()</code> na kódy UN/ECE.' },
+  { top: 'resources/code-lists/', t: 'Referenčné číselníky', p: 'Krajiny, ISO 4217 meny, UN/ECE jednotky, EAS a participant schémy aj 13 číselníkov Peppol Billing 2026-11. Voliteľné aliasy jednotiek (<code>ks</code>, <code>kg</code>, <code>hod</code>) prevedie <code>UnitCodeList::unit()</code> na kódy UN/ECE.' },
 ]) + `<div class="grid g2" style="margin-top:16px"><div class="cell rv"><small class="top">tests/</small><h3>Hranice a správanie</h3><p>Jednotkové a integračné testy, testovací prenos a architektonické kontroly závislostí.</p></div><div class="cell rv"><small class="top">config/efaktura-connector.php</small><h3>Predvolená konfigurácia</h3><p>Predvolená konfigurácia Laravelu. Composer PSR-4 mapuje <code>DreaM1\\EfakturaConnector\\</code> na <code>src/</code>; Laravel prefix smeruje do <code>integrations/laravel/src/</code>.</p></div></div>
 <p class="muted rv" style="margin-top:18px">Podrobný strom a odporúčania na rozširovanie sú v <a href="${WIKI}Project-Structure.html" style="color:var(--p1);font-weight:600">dokumentácii štruktúry balíka ↗</a>.</p>`)}
 
@@ -361,7 +361,7 @@ const D_UBL = fchart('fl-ubl', 'Zápis, čítanie a validácia sa spúšťajú s
   N('u4', 1, 3, 'd', 'Spustiť validáciu?', 'Rozhodnutie hostiteľa. Čítačka validátory nespúšťa.'),
   N('u5', 1, 4, 'c', 'UBL XSD', 'Štruktúra dokumentu proti pribaleným UBL 2.1 schémam cez libxml.'),
   N('u6', 1, 5, 'c', 'BR-CO-25', 'Doplnková kontrola splatnosti alebo platobných podmienok.'),
-  N('u7', 1, 6, 'c', 'CEN + Peppol Schematron', 'EN 16931 1.3.17 a Peppol BIS Billing 3.0.22 vrátane SK-R-001 až SK-R-007. Java 11+, Saxon HE.'),
+  N('u7', 1, 6, 'c', 'CEN + Peppol Schematron', 'EN 16931 1.3.17 a Peppol BIS Billing 3.1.0 vrátane SK-R-001 až SK-R-007. Java 11+, Saxon HE.'),
   N('u8', 1, 7, 'd', 'Java a zdroje dostupné?', 'Pipeline vykoná všetky kroky aj po chybe skoršieho kroku. Chýbajúca Java alebo zdroje sú infraštruktúrna výnimka, nie nález.'),
   N('u9', 1, 8, 'd', 'Nález typu error?', 'warning a info samy osebe isValid() neblokujú; error a vynechané nálezy áno.'),
   N('u10', 1, 9, 'ok', 'isValid() = true', 'LocalUblValidationResult obsahuje stav, trvanie a verzie pravidiel jednotlivých krokov.'),
@@ -799,8 +799,8 @@ ${phead('Ukážky kódu', 'Menej riadkov. <span class="gt">Jasný zámer.</span>
 </div>`];
 
 /* ================= VALIDACIA ================= */
-pages['validacia.html'] = ['Validácia', 'UBL 2.1, XSD, Schematron CEN EN 16931 a Peppol BIS Billing 3.0.22, slovenské pravidlá SK-R-001 až SK-R-007.', () => `
-${phead('UBL a validácia', 'Validácia na <span class="gt">správnej hranici.</span>', 'Cieľovým profilom je Peppol BIS Billing 3.0 pre UBL 2.1 Invoice a CreditNote. Predvolená pipeline v Laraveli spúšťa UBL XSD, pravidlá hlavičky a CEN EN 16931 1.3.17 + Peppol BIS Billing 3.0.22 Schematron vrátane slovenských pravidiel. Čítanie XML validáciu nespúšťa; kontrola cez Gateway je samostatná a môže používať inú verziu pravidiel.', toc([['vrstvy', 'Vrstvy'], ['kontroly', 'Prehľad kontrol'], ['vysledok', 'Výsledok'], ['pipeline', 'Pipeline']]))}
+pages['validacia.html'] = ['Validácia', 'UBL 2.1, XSD, Schematron CEN EN 16931 a Peppol BIS Billing 3.1.0, slovenské pravidlá SK-R-001 až SK-R-007.', () => `
+${phead('UBL a validácia', 'Validácia na <span class="gt">správnej hranici.</span>', 'Cieľovým profilom je Peppol BIS Billing 3.0 pre UBL 2.1 Invoice a CreditNote. Predvolená pipeline v Laraveli spúšťa UBL XSD, pravidlá hlavičky a CEN EN 16931 1.3.17 + Peppol BIS Billing 3.1.0 Schematron vrátane slovenských pravidiel. Čítanie XML validáciu nespúšťa; kontrola cez Gateway je samostatná a môže používať inú verziu pravidiel.', toc([['vrstvy', 'Vrstvy'], ['kontroly', 'Prehľad kontrol'], ['vysledok', 'Výsledok'], ['pipeline', 'Pipeline']]))}
 <div class="wrap">
 ${sec('vrstvy', `<div class="grid g4" style="margin-top:0">
 <div class="cell rv"><span class="num">01</span><h4>Čítanie UBL</h4><p>Bezpečný XML parser. Nie je to biznis validácia.</p></div>
@@ -811,8 +811,8 @@ ${sec('vrstvy', `<div class="grid g4" style="margin-top:0">
 ${sec('kontroly', head('Prehľad', 'Čo sa overuje <span class="gt">a ako.</span>') + table(['Kontrola', 'Čo overuje', 'Požiadavky / výsledok'], [
   ['Bezpečné načítanie', 'Veľkosť XML, DTD/ENTITY a koreň Invoice alebo CreditNote.', 'Lokálne; bez Javy. Nevykonáva obchodnú validáciu.'],
   ['UBL XSD', 'Štruktúru proti pribaleným UBL 2.1 schémam.', 'libxml; hlási typované XSD problémy.'],
-  ['CEN + Peppol Schematron', 'CEN/EN 16931 1.3.17 a Peppol BIS Billing 3.0.22 (2026-Q4-MR, november 2026).', 'Java 11+, Saxon HE, povolené <code>proc_open</code> a <code>flock</code>; predvolený limit sú 2 súbežné validácie. Workery na rovnakom hoste zdieľajú sloty pri rovnakom adresári zámkov; pracovný adresár rozsah limitu nemení.'],
-  ['Slovenské pravidlá', 'Pravidlá Peppol SK-R-001 až SK-R-007 v Schematrone vydania 2026-Q4-MR.', 'Spúšťa ich predvolený Peppol Schematron krok. Samostatný PHP stage je určený pre vlastnú pipeline, ktorý tieto pravidlá v Schematrone nemá.'],
+  ['CEN + Peppol Schematron', 'CEN/EN 16931 1.3.17 a Peppol BIS Billing 3.1.0 (2026-11, november 2026).', 'Java 11+, Saxon HE, povolené <code>proc_open</code> a <code>flock</code>; predvolený limit sú 2 súbežné validácie. Workery na rovnakom hoste zdieľajú sloty pri rovnakom adresári zámkov; pracovný adresár rozsah limitu nemení.'],
+  ['Slovenské pravidlá', 'Pravidlá Peppol SK-R-001 až SK-R-007 v Schematrone vydania 2026-11.', 'Spúšťa ich predvolený Peppol Schematron krok. Samostatný PHP stage je určený pre vlastnú pipeline, ktorý tieto pravidlá v Schematrone nemá.'],
   ['Vzdialená validácia', 'Kontrola obsahu dokladu službou Peppol Gateway.', 'Sieť + OAuth; pravidlá sa môžu líšiť od pribalených verzií.'],
   ['Základné pravidlá hlavičky', 'Vybrané fakturačné pravidlá Peppol nad načítanou hlavičkou UBL (BR-CO-25).', 'Lokálne; bez Javy a bez XSD.'],
   ['Kontrola návrhu dokladu', 'Vybrané požiadavky dostupné pred zápisom UBL XML.', 'Voliteľné samostatné volanie; zapisovač ani odoslanie ho nespúšťajú.'],
