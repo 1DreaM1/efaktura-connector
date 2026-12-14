@@ -89,6 +89,17 @@
                 "PKSA-z7tc-rpn4-1cc2": "Dev-only Laravel 8 bridge test dependency (PHP 7.4 lock); Laravel 8 is end-of-life with no fix, and the package neither requires nor ships it.",
                 "PKSA-nbbk-znnv-3y2b": "Dev-only Laravel 8 bridge test dependency (PHP 7.4 lock); Laravel 8 is end-of-life with no fix, and the package neither requires nor ships it.",
                 "PKSA-273f-gxck-7gpy": "Dev-only Laravel 8 bridge test dependency (PHP 7.4 lock); Laravel 8 is end-of-life with no fix, and the package neither requires nor ships it.",
+                "PKSA-t3j2-z489-s8s7": "Dev-only Laravel 8 bridge test dependency (PHP 7.4 lock); Laravel 8 is end-of-life with no fix, and the package neither requires nor ships it.",
+                "PKSA-3hwq-8887-7jyg": "Dev-only Laravel 8 bridge test dependency (PHP 7.4 lock); Laravel 8 is end-of-life with no fix, and the package neither requires nor ships it.",
+                "PKSA-5dj2-fd25-jhbd": "Dev-only Laravel 8 bridge test dependency (PHP 7.4 lock); Laravel 8 is end-of-life with no fix, and the package neither requires nor ships it.",
+                "PKSA-wc5q-4dzj-9kcd": "Dev-only Laravel 8 bridge test dependency (PHP 7.4 lock); Laravel 8 is end-of-life with no fix, and the package neither requires nor ships it.",
+                "PKSA-xdzw-wz88-g4fr": "Dev-only Laravel 8 bridge test dependency (PHP 7.4 lock); Laravel 8 is end-of-life with no fix, and the package neither requires nor ships it.",
+                "PKSA-h3t8-9js4-fnmt": "Dev-only Laravel 8 bridge test dependency (PHP 7.4 lock); Laravel 8 is end-of-life with no fix, and the package neither requires nor ships it.",
+                "PKSA-8xww-thk8-8pd2": "Dev-only Laravel 8 bridge test dependency (PHP 7.4 lock); Laravel 8 is end-of-life with no fix, and the package neither requires nor ships it.",
+                "PKSA-72qz-99bg-gc1h": "Dev-only Laravel 8 bridge test dependency (PHP 7.4 lock); Laravel 8 is end-of-life with no fix, and the package neither requires nor ships it.",
+                "PKSA-9k58-88tz-n56v": "Dev-only Laravel 8 bridge test dependency (PHP 7.4 lock); Laravel 8 is end-of-life with no fix, and the package neither requires nor ships it.",
+                "PKSA-f7y1-63y2-26n7": "Dev-only nesbot/carbon 2.x pulled in by the Laravel 8 bridge test dependency (PHP 7.4 lock); no fix exists for the 2.x line, and the package neither requires nor ships it.",
+                "PKSA-4m8w-st5d-6d84": "Dev-only nesbot/carbon 2.x pulled in by the Laravel 8 bridge test dependency (PHP 7.4 lock); no fix exists for the 2.x line, and the package neither requires nor ships it.",
                 "PKSA-w9tt-7782-78jx": "Dev-only league/flysystem 1.x pulled in by the Laravel 8 bridge test dependency; no fix exists for the PHP 7.4 line, and the package neither requires nor ships it."
             }
         }
