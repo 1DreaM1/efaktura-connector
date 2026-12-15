@@ -101,7 +101,7 @@
             "source": "resources/code-lists/README.md",
             "license": "MIT (repository license).",
             "files": [
-                {"path": "resources/code-lists/unit-aliases.json", "sha256": "d4d9b9d24497a59dfddda5ef188b94b269ee1e6b34aca728ea235cde5dc4267d"}
+                {"path": "resources/code-lists/unit-aliases.json", "sha256": "b18f62000dc54c1f7ce23ca0239e5d6f8d880a9808a15348e2f910d081e4e760"}
             ]
         }
     ],
