@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.3 - 2026-12-15
+
+- Extended the bundled, unofficial unit alias list used by `UnitCodeList::fromLabel()` and `UnitCodeList::unit()`: area and volume units (`dm2`, `mm3`, `in2`, ...), flow and density, more electrical and frequency units, `°F`, `µg`, `mol`, `pb`, `bit`, half year, pages, and a set of stock and packaging terms for materials (`bubon`, `trubka`, `kotúč`, `europaleta`, `ibc`, ...). Previously unknown labels now resolve; no existing alias changed its code.
+
 ## 0.2.2 - 2026-12-14
 
 - Re-release of 0.2.1 content. The repository history was rewritten after 0.2.1 was published, so the `v0.2.1` tag no longer matches the reference Packagist recorded. Packagist versions are immutable; use 0.2.2. There are no functional changes compared to 0.2.1.
