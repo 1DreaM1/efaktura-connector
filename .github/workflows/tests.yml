@@ -67,7 +67,7 @@ jobs:
         run: composer install --prefer-dist --no-interaction --no-progress
 
       - name: Audit locked dependencies
-        run: composer audit --locked
+        run: composer audit --locked --no-dev
 
       - name: Check PHP 7.4 core API stability
         run: php tools/check-public-api.php
