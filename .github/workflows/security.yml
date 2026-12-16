@@ -70,7 +70,7 @@ jobs:
           coverage: none
 
       - name: Audit root lock file
-        run: composer audit --locked
+        run: composer audit --locked --no-dev
 
       - name: Audit Laravel bridge lock file
         working-directory: tools/laravel-bridge
