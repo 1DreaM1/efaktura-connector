@@ -72,6 +72,16 @@ jobs:
       - name: Audit root lock file
         run: composer audit --locked --no-dev
 
+      # The bridge lock is test-only, so a new advisory must not block unrelated pull requests.
+      # Scheduled and manual runs still fail on it.
       - name: Audit Laravel bridge lock file
         working-directory: tools/laravel-bridge
-        run: composer audit --locked
+        run: |
+          if composer audit --locked; then
+            exit 0
+          fi
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            echo "::warning file=tools/laravel-bridge/composer.lock::composer audit failed for the Laravel bridge test lock; see the job log."
+            exit 0
+          fi
+          exit 1
