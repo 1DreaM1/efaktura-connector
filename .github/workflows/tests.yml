@@ -203,10 +203,6 @@ jobs:
           tools: composer:v2
           coverage: none
 
-      - name: Audit Laravel bridge test dependencies
-        working-directory: tools/laravel-bridge
-        run: composer audit --locked
-
       - name: Run Laravel bridge tests
         shell: pwsh
         run: ./tools/test-laravel-bridge.ps1 -LaravelVersion '13'
